@@ -1,0 +1,9 @@
+# CyberTrack design
+
+The workspace opens directly on Overview. A first visit creates a private curriculum from a versioned source and proposes a foundation month. The tree is canonical for study. Its outline, filters, skill evidence, board and charts project the same records. From any topic open resources, notes, practice, assessments, reviews or history. Record real sessions from any screen. Use the calendar to replan, the career tools to associate evidence with opportunities and Data Management for portability and recovery.
+
+With no cloud credentials the app uses one persistent workspace on the local computer. Only loopback requests can access it. In hosted mode the initial same-origin request opens a Supabase guest session automatically. A server-managed cookie keeps the workspace tied to that browser. Database access remains scoped by subject, and the privileged key stays on the server. Clearing the browser session removes access to the guest workspace.
+
+Each record has an identity, kind, parent, optional learning link, order, lifecycle and typed attributes. Use sparse JSON attributes for module-specific details. Store attempts, versions, sessions and events independently. Exclude structural containers from counts. Aggregate terminal learning nodes once by count, estimate or weight. Completion and self-rating are independent. Archive and skipped policies are editable. The planner respects local dates and study budgets. Review the proposed work before changes. Revisions use increasing recall intervals.
+
+Use a fixed navigation rail and compact top command bar on desktop, bottom tabs and a drawer on mobile. Use Geist, neutral surfaces, restrained borders, tabular numerals and semantic green and red. Study details open above the current context. Use native labelled controls, visible focus and reduced motion support.
