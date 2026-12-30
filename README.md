@@ -1,8 +1,26 @@
 # CyberTrack
 
-CyberTrack is a personal cybersecurity study and career tracker built with the Next.js App Router, strict TypeScript, a local workspace and optional Supabase storage. No registration, password, or interactive login is required. Cloud deployment has not been performed. See the [acceptance matrix](docs/acceptance.md) for tested workflows and limitations.
+CyberTrack helps you plan your cybersecurity studies, track hands-on labs and organize your career goals. Start with the 30-Day Foundations plan or explore 850 learning items across 22 domains. The workspace opens directly without a login.
+
+[Run locally](#run-locally) · [Start studying](#start-studying) · [Edit and recover records](#edit-delete-and-recover-records) · [Feature matrix](docs/acceptance.md)
+
+## Screenshots
+
+The desktop dashboard shows today's tasks, study time, lab completions and progress by domain.
+
+![CyberTrack desktop dashboard on day one of the 30-Day Foundations plan](docs/screenshots/overview.png)
+
+On mobile, browse the curriculum, edit a resource or move it to the trash. You can restore deleted items in **Data Management**.
+
+| Knowledge Tree | Learning Resources | Delete confirmation |
+| :---: | :---: | :---: |
+| ![Mobile Knowledge Tree with expandable domains](docs/screenshots/tree-mobile.png) | ![Mobile resource list with Edit and Delete buttons](docs/screenshots/resources-mobile.png) | ![Confirmation to move a resource to the trash](docs/screenshots/delete-confirmation-mobile.png) |
+
+*These screenshots were captured from CyberTrack running locally with a fresh workspace.*
 
 ## Run locally
+
+CyberTrack uses the Next.js App Router, strict TypeScript and local storage on the server. Supabase is optional. Cloud deployment has not been performed. See the [acceptance matrix](docs/acceptance.md) for tested workflows and limitations.
 
 Use Node 22 (tested with 22.16.0) and npm. In PowerShell, from this repository, run the following.
 
