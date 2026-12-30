@@ -1,5 +1,7 @@
 "use client";
 import { useEditor, EditorContent } from "@tiptap/react";
+import { Link2 } from "lucide-react";
+import { useStore } from "./store";
 import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "@tiptap/markdown";
 import { TableKit } from "@tiptap/extension-table";
@@ -14,6 +16,7 @@ export default function Rich({
   change: (s: string) => void;
 }) {
   const [raw, set] = useState(false);
+  const { ask, notify } = useStore();
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -30,6 +33,43 @@ export default function Rich({
     onUpdate: ({ editor }) => change(editor.getMarkdown()),
   });
   if (!editor) return <div className="skeleton" />;
+  async function editLink() {
+    if (!editor) return;
+    const href = editor.getAttributes("link").href || "";
+    if (href) editor.commands.extendMarkRange("link");
+    const { from, to } = editor.state.selection;
+    const text = editor.state.doc.textBetween(from, to, " ");
+    const answer = await ask({
+      kind: "link",
+      href,
+      text,
+      title: href ? "Edit link" : "Insert link",
+      description: "Use an HTTPS address to link to a resource in your note.",
+      action: href ? "Save link" : "Insert link",
+    });
+    if (editor.isDestroyed) return;
+    const chain = editor.chain().focus().setTextSelection({ from, to });
+    if (!answer) {
+      chain.run();
+      return;
+    }
+    if (answer.unlink) {
+      chain.unsetLink().run();
+      return;
+    }
+    const attrs = { href: answer.value };
+    const applied =
+      text && answer.text === text
+        ? chain.setLink(attrs).run()
+        : chain
+            .insertContent({
+              type: "text",
+              text: answer.text || answer.value,
+              marks: [{ type: "link", attrs }],
+            })
+            .run();
+    if (!applied) notify("Select text outside a code block to add a link.");
+  }
   function replace(s: string) {
     editor!.commands.setContent(s, { contentType: "markdown" });
     change(s);
@@ -84,14 +124,8 @@ export default function Rich({
             >
               Table
             </button>
-            <button
-              onClick={() => {
-                const href = prompt("HTTPS link");
-                if (href?.startsWith("https://"))
-                  editor.chain().focus().setLink({ href }).run();
-              }}
-            >
-              Link
+            <button onClick={editLink} aria-haspopup="dialog">
+              <Link2 size={15} /> Link
             </button>
           </>
         )}

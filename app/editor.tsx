@@ -71,6 +71,7 @@ export default function Editor({
     day,
     plan,
     browser,
+    ask,
   } = useStore();
   const [r, edit] = useState(item),
     [tab, select] = useState(initial),
@@ -151,7 +152,7 @@ export default function Editor({
       return () => clearTimeout(id);
     }
   }, [r, dirty, note]);
-  function leave(target: Row | null = null) {
+  async function leave(target: Row | null = null) {
     if (!p.onboarded) return;
     if (dirty && note && r.title.trim()) {
       void commit(false).then((ok) => {
@@ -159,7 +160,17 @@ export default function Editor({
       });
       return;
     }
-    if (!dirty || confirm("Discard unsaved changes?")) open(target);
+    if (
+      !dirty ||
+      (await ask({
+        title: "Discard changes?",
+        description: "Your unsaved edits will be lost.",
+        cancel: "Keep editing",
+        action: "Discard changes",
+        danger: true,
+      }))
+    )
+      open(target);
   }
   const keys = (node ? nodeFields : fields[k] || "notes").split(" ");
   if (!profile) {
@@ -479,8 +490,17 @@ export default function Editor({
                   <button
                     key={x.id}
                     className="line"
-                    onClick={() => {
-                      if (confirm("Restore this version?"))
+                    onClick={async () => {
+                      if (
+                        await ask({
+                          title: "Restore note version?",
+                          description:
+                            "Replace the note body with the version from " +
+                            new Date(x.created).toLocaleString() +
+                            ".",
+                          action: "Restore version",
+                        })
+                      )
                         void save([{ ...r, body: x.body }]).then((ok) => {
                           if (ok) open(null);
                         });

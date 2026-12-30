@@ -2,9 +2,10 @@ import { test, expect } from "@playwright/test";
 import type { Row } from "../lib/model";
 test("workspace validation, stale edits, attachments and backups", async ({
   request,
+  baseURL,
 }) => {
   const headers = {
-    origin: "http://127.0.0.1:3000",
+    origin: new URL(baseURL!).origin,
     "x-test-run": crypto.randomUUID(),
   };
   const url = "/api/workspace",

@@ -46,6 +46,7 @@ import {
   Empty,
 } from "./store";
 import Overview from "./overview";
+import { useActionDialog } from "./action-dialog";
 import { openBrowserWorkspace, saveBrowserWorkspace } from "@/lib/browser";
 import { removalFor, removalChanges, type Removal } from "@/lib/trash";
 const Tree = dynamic(() => import("./tree"));
@@ -56,6 +57,7 @@ const Tools = dynamic(() => import("./tools"));
 const Clock = dynamic(() => import("./timer"));
 const endpoint = "/api/workspace";
 function Main() {
+  const { ask, actionDialog } = useActionDialog();
   const [removal, askRemoval] = useState<Removal | null>(null);
   const [removalError, setRemovalError] = useState("");
   const [snap, set] = useState<Snapshot | null>(null),
@@ -427,6 +429,7 @@ function Main() {
     show("Timer");
   }
   const ctx: Store = {
+    ask,
     rows,
     all,
     p,
@@ -794,6 +797,7 @@ function Main() {
             </div>
           </Dialog>
         )}
+        {actionDialog}
         {toast && (
           <div className="toast" role="alert" onClick={() => notify("")}>
             {toast}

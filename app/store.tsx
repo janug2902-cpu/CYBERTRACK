@@ -157,6 +157,7 @@ export const modules: Record<number, Kind> = {
   20: "Goal",
 };
 export type Store = {
+  ask: import("./action-dialog").Ask;
   rows: Row[];
   all: Row[];
   p: Row;

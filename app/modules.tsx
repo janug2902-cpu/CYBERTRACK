@@ -42,6 +42,7 @@ import {
 import { Heatmap } from "./overview";
 export default function Modules() {
   const {
+    ask,
     page,
     p,
     plan,
@@ -328,9 +329,15 @@ export default function Modules() {
             <button
               className="plain"
               title="Reschedule"
-              onClick={() => {
-                const due = prompt("Move to YYYY-MM-DD", shift(day, 1));
-                if (due) void patch(r, { due });
+              onClick={async () => {
+                const answer = await ask({
+                  kind: "date",
+                  title: "Reschedule task",
+                  description: r.title,
+                  date: shift(day, 1),
+                  action: "Reschedule",
+                });
+                if (answer) void patch(r, { due: answer.value });
               }}
             >
               <CalendarClock />
@@ -411,15 +418,19 @@ export default function Modules() {
             <button onClick={() => create("Lab", { due: day })}>Add lab</button>
             {tasks.some((x) => x.due < day && !done(x)) && (
               <button
-                onClick={() => {
+                onClick={async () => {
                   const moved = tasks.filter((x) => x.due < day && !done(x));
                   if (
-                    confirm(
-                      "Move " +
+                    await ask({
+                      title: "Move overdue tasks to today?",
+                      description:
+                        "Moving " +
                         moved.length +
-                        " unfinished tasks to today? Total planned time will be " +
-                        duration(sum(focus) + sum(moved)),
-                    )
+                        " unfinished tasks will bring today's planned time to " +
+                        duration(sum(focus) + sum(moved)) +
+                        ".",
+                      action: "Move tasks",
+                    })
                   )
                     void save(moved.map((x) => ({ ...x, due: day })));
                 }}
@@ -529,9 +540,12 @@ export default function Modules() {
             className="primary"
             onClick={async () => {
               if (
-                confirm(
-                  "Replace unfinished tasks for this plan? They will move to trash.",
-                ) &&
+                (await ask({
+                  title: "Apply new schedule?",
+                  description:
+                    "Unfinished tasks for this plan will move to the trash. Completed tasks will stay in your history.",
+                  action: "Apply schedule",
+                })) &&
                 (await save([
                   ...tasks
                     .filter((x) => !done(x) && x.plan === plan.id)

@@ -23,8 +23,20 @@ function download(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 export default function Tools() {
-  const { p, local, browser, page, open, all, rows, go, patch, save, notify } =
-    useStore();
+  const {
+    ask,
+    p,
+    local,
+    browser,
+    page,
+    open,
+    all,
+    rows,
+    go,
+    patch,
+    save,
+    notify,
+  } = useStore();
   const [pending, set] = useState<Row[]>([]),
     [err, error] = useState(""),
     [kind, type] = useState<Kind>("Subtopic"),
@@ -180,9 +192,16 @@ export default function Tools() {
       if (next.filter((x) => x.kind === "Profile" && active(x)).length !== 1)
         throw Error("A backup must contain one active profile");
       if (
-        confirm(
-          mode + " · apply " + changes.length + " changes? Back up first.",
-        ) &&
+        (await ask({
+          title: replace ? "Replace workspace?" : "Import records?",
+          description:
+            mode +
+            " · " +
+            changes.length +
+            " changes. Export a backup first to keep a copy of your current records.",
+          action: replace ? "Replace workspace" : "Import records",
+          danger: mode !== "Keep existing",
+        })) &&
         (await save(changes, replace))
       ) {
         set([]);
@@ -323,11 +342,15 @@ export default function Tools() {
       </section>
       <button
         className="danger"
-        onClick={() => {
+        onClick={async () => {
           if (
-            prompt(
-              "Clear topic status, proficiency and checkpoints? Type RESET",
-            ) === "RESET"
+            await ask({
+              kind: "reset",
+              title: "Reset curriculum progress?",
+              description:
+                "This clears topic completion, proficiency and checkpoints across the curriculum.",
+              action: "Reset progress",
+            })
           )
             void save(
               rows.filter(isNode).map((r) => ({

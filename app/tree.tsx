@@ -44,8 +44,20 @@ import {
 } from "./store";
 import { Table } from "./table";
 export default function Tree() {
-  const { p, page, t, all, rows, open, create, day, save, remove, notify } =
-    useStore();
+  const {
+    ask,
+    p,
+    page,
+    t,
+    all,
+    rows,
+    open,
+    create,
+    day,
+    save,
+    remove,
+    notify,
+  } = useStore();
   const [view, set] = useState(
       page === 1 ? "Focus" : page === 2 ? "Domains" : p.view || "Tree",
     ),
@@ -128,7 +140,14 @@ export default function Tree() {
   async function bulk(props: Record<string, string>) {
     if (
       props.status === "Completed" &&
-      !confirm("Complete " + chosen.length + " selected records?")
+      !(await ask({
+        title: "Mark selection complete?",
+        description:
+          "This updates the completion status of " +
+          chosen.length +
+          " selected records.",
+        action: "Mark complete",
+      }))
     )
       return;
     if (await save(chosen.map((x) => ({ ...x, ...props })))) pick([]);
@@ -152,14 +171,25 @@ export default function Tree() {
     peers.splice(inside ? peers.length : index, 0, changed);
     void save(peers.map((a, i) => ({ ...a, order: String(i) })));
   }
-  function merge() {
+  async function merge() {
     const [a, b] = chosen;
     if (
       !a ||
       !b ||
       a.kind !== b.kind ||
       a.parent !== b.parent ||
-      !confirm("Merge into " + a.title + " and archive " + b.title + "?")
+      !(await ask({
+        title: "Merge records?",
+        description:
+          "Move the notes, children and links from “" +
+          b.title +
+          "” to “" +
+          a.title +
+          "”, then archive “" +
+          b.title +
+          "”.",
+        action: "Merge records",
+      }))
     )
       return;
     void save([
