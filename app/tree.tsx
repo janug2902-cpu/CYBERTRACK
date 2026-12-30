@@ -43,6 +43,11 @@ import {
   RecordActions,
 } from "./store";
 import { Table } from "./table";
+import dynamic from "next/dynamic";
+const AtlasTab = dynamic(() => import("./roadmap"), {
+  loading: () => <div className="skeleton" aria-label="Loading roadmap" />,
+});
+const atlasLabel = "ChatGPT Roadmap";
 export default function Tree() {
   const {
     ask,
@@ -236,10 +241,14 @@ export default function Tree() {
           ))}
         </div>
       </div>
-      <div className="tabs">
-        {views.map((v) => (
+      <div
+        className="tabs"
+        style={page === 2 ? { flexWrap: "wrap" } : undefined}
+      >
+        {(page === 2 ? [...views, atlasLabel] : views).map((v) => (
           <button
             className={view === v ? "selected" : ""}
+            aria-pressed={page === 2 ? view === v : undefined}
             key={v}
             onClick={() => set(v)}
           >
@@ -247,300 +256,313 @@ export default function Tree() {
           </button>
         ))}
       </div>
-      <div className="actions">
-        <input
-          type="search"
-          placeholder="Search the curriculum"
-          value={q}
-          onChange={(e) => input(e.target.value)}
-        />
-        <select
-          aria-label="Domain"
-          value={domain}
-          onChange={(e) => f({ ...filter, domain: e.target.value })}
-        >
-          <option value="">All domains</option>
-          {t.domains.map((d) => (
-            <option value={d.id} key={d.id}>
-              {d.title}
-            </option>
-          ))}
-        </select>
-        <button onClick={() => show(!more)}>
-          <SlidersHorizontal />
-          Filters
-        </button>
-        <button
-          onClick={() => {
-            f({});
-            input("");
-          }}
-        >
-          Clear
-        </button>
-      </div>
-      {more && (
-        <div className="actions">
-          {Object.entries(controls).map(([k, opts]) => (
-            <select
-              key={k}
-              aria-label={k}
-              value={filter[k] || ""}
-              onChange={(e) => f({ ...filter, [k]: e.target.value })}
-            >
-              <option value="">{k}</option>
-              {opts.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          ))}
-        </div>
-      )}
-      {chosen.length > 0 && (
-        <div className="actions">
-          <button onClick={() => pick([])}>{chosen.length} selected ×</button>
-          {[statuses, priorities].map((a, i) => (
-            <select
-              key={i}
-              value=""
-              onChange={(e) =>
-                bulk({ [i ? "priority" : "status"]: e.target.value })
-              }
-            >
-              <option value="">{i ? "Priority" : "Status"}</option>
-              {a.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          ))}
-          <button onClick={() => remove(chosen)}>
-            <Trash2 />
-            Delete selected
-          </button>
-          {chosen.length === 2 && (
-            <button
-              disabled={
-                chosen[0]?.kind !== chosen[1]?.kind ||
-                chosen[0]?.parent !== chosen[1]?.parent
-              }
-              onClick={merge}
-            >
-              Merge siblings
-            </button>
-          )}
-        </div>
-      )}
-      {view === "Domains" ? (
-        <div className="cards">
-          {t.domains
-            .filter((d) => allowed.has(d.id))
-            .map((d) => (
-              <section className="panel stack" key={d.id}>
-                <div className="row">
-                  <DomainIcon row={d} />
-                  <RecordActions row={d} />
-                </div>
-                <h2>{d.title}</h2>
-                <small>
-                  {t.leaves.get(d.id)?.length} topics ·{" "}
-                  {t.progress(t.leaves.get(d.id))}%
-                </small>
-                <Bar value={t.progress(t.leaves.get(d.id))} />
-                <button
-                  onClick={() => {
-                    f({ ...filter, domain: d.id });
-                    set("Focus");
-                    expand(2);
-                  }}
-                >
-                  Explore <ChevronRight />
-                </button>
-              </section>
-            ))}
-        </div>
-      ) : view === "Table" ? (
-        <Table
-          list={list}
-          columns={[
-            "title",
-            "kind",
-            "priority",
-            "difficulty",
-            "minutes",
-            "level",
-            "status",
-          ]}
-        />
-      ) : view === "Board" ? (
-        <Board list={list} states={statuses} />
-      ) : view === "Graph" ? (
-        <section className="panel stack">
-          <div className="actions">
-            <button onClick={() => zoom("")}>Cybersecurity</button>
-            {center &&
-              [...(t.path.get(center.id) || []), center].map((x) => (
-                <button key={x.id} onClick={() => zoom(x.id)}>
-                  {x.title}
-                </button>
-              ))}
-          </div>
-          <svg
-            width="100%"
-            viewBox={"0 0 800 " + Math.max(140, graph.length * 50)}
-          >
-            {graph.map((x, i) => (
-              <g
-                key={x.id}
-                onClick={() => zoom(x.id)}
-                style={{ cursor: "pointer" }}
-              >
-                <path
-                  d={
-                    "M250 " +
-                    Math.max(70, graph.length * 25) +
-                    " C390 " +
-                    Math.max(70, graph.length * 25) +
-                    " 360 " +
-                    (25 + i * 50) +
-                    " 490 " +
-                    (25 + i * 50)
-                  }
-                  stroke="var(--dim)"
-                  fill="none"
-                />
-                <circle
-                  cx={490}
-                  cy={25 + i * 50}
-                  r={6}
-                  fill={done(x) ? "var(--green)" : "currentColor"}
-                />
-                <text x={505} y={30 + i * 50} fill="currentColor">
-                  {x.title.slice(0, 40)}
-                </text>
-              </g>
-            ))}
-            <text
-              x={10}
-              y={Math.max(70, graph.length * 25)}
-              fill="currentColor"
-            >
-              {center?.title.slice(0, 30) || "Cybersecurity"}
-            </text>
-          </svg>
-          {center && (
-            <div className="row">
-              <button onClick={() => open(center)}>Open {center.title}</button>
-              <RecordActions row={center} />
-            </div>
-          )}
-        </section>
+      {view === atlasLabel && page === 2 ? (
+        <AtlasTab />
       ) : (
-        <section className="panel">
+        <>
           <div className="actions">
-            <button
-              onClick={() => {
-                expand(101);
-                toggle({});
-              }}
-            >
-              Expand all
-            </button>
-            <button
-              onClick={() => {
-                expand(0);
-                toggle({});
-              }}
-            >
-              Collapse all
-            </button>
+            <input
+              type="search"
+              placeholder="Search the curriculum"
+              value={q}
+              onChange={(e) => input(e.target.value)}
+            />
             <select
-              value={depth}
-              aria-label="Expand depth"
-              onChange={(e) => {
-                expand(+e.target.value);
-                toggle({});
-              }}
+              aria-label="Domain"
+              value={domain}
+              onChange={(e) => f({ ...filter, domain: e.target.value })}
             >
-              {[0, 1, 2, 3, 4, 101].map((x) => (
-                <option key={x} value={x}>
-                  {x === 101 ? "All levels" : "Depth " + x}
+              <option value="">All domains</option>
+              {t.domains.map((d) => (
+                <option value={d.id} key={d.id}>
+                  {d.title}
                 </option>
               ))}
             </select>
-            <button onClick={() => pick(list.map((x) => x.id))}>
-              Select results
+            <button onClick={() => show(!more)}>
+              <SlidersHorizontal />
+              Filters
             </button>
-          </div>
-          <small className="my-3">
-            Drag onto a title to nest, or onto the row to reorder.
-          </small>
-          <div
-            className="scroll"
-            onKeyDown={(e) => {
-              if (["ArrowUp", "ArrowDown"].includes(e.key)) {
-                e.preventDefault();
-                const buttons = Array.from(
-                  e.currentTarget.querySelectorAll<HTMLButtonElement>(
-                    ".node .grow",
-                  ),
-                );
-                buttons[
-                  buttons.indexOf(document.activeElement as HTMLButtonElement) +
-                    (e.key === "ArrowUp" ? -1 : 1)
-                ]?.focus();
-              }
-            }}
-          >
-            <DndContext
-              sensors={sensors}
-              onDragEnd={({ active, over }) => {
-                if (over) {
-                  const id = String(over.id);
-                  reorder(
-                    t.index.get(String(active.id))!,
-                    t.index.get(id.replace("in:", ""))!,
-                    id.startsWith("in:"),
-                  );
-                }
+            <button
+              onClick={() => {
+                f({});
+                input("");
               }}
             >
-              {visible.slice(0, limit).map((x) => {
-                const level = Math.max(
-                    0,
-                    (t.path.get(x.id)?.length || 0) - (domain ? 1 : 0),
-                  ),
-                  expanded = filtered || (overrides[x.id] ?? level < depth);
-                return (
-                  <Node
-                    key={x.id}
-                    {...{ x, expanded, level, search }}
-                    selected={selection.includes(x.id)}
-                    outline={view === "Outline"}
-                    select={() =>
-                      pick(
-                        selection.includes(x.id)
-                          ? selection.filter((id) => id !== x.id)
-                          : [...selection, x.id],
-                      )
-                    }
-                    toggle={() => toggle({ ...overrides, [x.id]: !expanded })}
-                    move={(n) => {
-                      const a = t.children.get(x.parent)!;
-                      const y = a[a.indexOf(x) + n];
-                      if (y) reorder(x, y);
-                    }}
-                  />
-                );
-              })}
-            </DndContext>
-          </div>
-          {visible.length > limit && (
-            <button onClick={() => moreRows(limit + 100)}>
-              Show more · {visible.length - limit} remaining
+              Clear
             </button>
+          </div>
+          {more && (
+            <div className="actions">
+              {Object.entries(controls).map(([k, opts]) => (
+                <select
+                  key={k}
+                  aria-label={k}
+                  value={filter[k] || ""}
+                  onChange={(e) => f({ ...filter, [k]: e.target.value })}
+                >
+                  <option value="">{k}</option>
+                  {opts.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              ))}
+            </div>
           )}
-          {!visible.length && <Empty>No topics match these filters.</Empty>}
-        </section>
+          {chosen.length > 0 && (
+            <div className="actions">
+              <button onClick={() => pick([])}>
+                {chosen.length} selected ×
+              </button>
+              {[statuses, priorities].map((a, i) => (
+                <select
+                  key={i}
+                  value=""
+                  onChange={(e) =>
+                    bulk({ [i ? "priority" : "status"]: e.target.value })
+                  }
+                >
+                  <option value="">{i ? "Priority" : "Status"}</option>
+                  {a.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              ))}
+              <button onClick={() => remove(chosen)}>
+                <Trash2 />
+                Delete selected
+              </button>
+              {chosen.length === 2 && (
+                <button
+                  disabled={
+                    chosen[0]?.kind !== chosen[1]?.kind ||
+                    chosen[0]?.parent !== chosen[1]?.parent
+                  }
+                  onClick={merge}
+                >
+                  Merge siblings
+                </button>
+              )}
+            </div>
+          )}
+          {view === "Domains" ? (
+            <div className="cards">
+              {t.domains
+                .filter((d) => allowed.has(d.id))
+                .map((d) => (
+                  <section className="panel stack" key={d.id}>
+                    <div className="row">
+                      <DomainIcon row={d} />
+                      <RecordActions row={d} />
+                    </div>
+                    <h2>{d.title}</h2>
+                    <small>
+                      {t.leaves.get(d.id)?.length} topics ·{" "}
+                      {t.progress(t.leaves.get(d.id))}%
+                    </small>
+                    <Bar value={t.progress(t.leaves.get(d.id))} />
+                    <button
+                      onClick={() => {
+                        f({ ...filter, domain: d.id });
+                        set("Focus");
+                        expand(2);
+                      }}
+                    >
+                      Explore <ChevronRight />
+                    </button>
+                  </section>
+                ))}
+            </div>
+          ) : view === "Table" ? (
+            <Table
+              list={list}
+              columns={[
+                "title",
+                "kind",
+                "priority",
+                "difficulty",
+                "minutes",
+                "level",
+                "status",
+              ]}
+            />
+          ) : view === "Board" ? (
+            <Board list={list} states={statuses} />
+          ) : view === "Graph" ? (
+            <section className="panel stack">
+              <div className="actions">
+                <button onClick={() => zoom("")}>Cybersecurity</button>
+                {center &&
+                  [...(t.path.get(center.id) || []), center].map((x) => (
+                    <button key={x.id} onClick={() => zoom(x.id)}>
+                      {x.title}
+                    </button>
+                  ))}
+              </div>
+              <svg
+                width="100%"
+                viewBox={"0 0 800 " + Math.max(140, graph.length * 50)}
+              >
+                {graph.map((x, i) => (
+                  <g
+                    key={x.id}
+                    onClick={() => zoom(x.id)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <path
+                      d={
+                        "M250 " +
+                        Math.max(70, graph.length * 25) +
+                        " C390 " +
+                        Math.max(70, graph.length * 25) +
+                        " 360 " +
+                        (25 + i * 50) +
+                        " 490 " +
+                        (25 + i * 50)
+                      }
+                      stroke="var(--dim)"
+                      fill="none"
+                    />
+                    <circle
+                      cx={490}
+                      cy={25 + i * 50}
+                      r={6}
+                      fill={done(x) ? "var(--green)" : "currentColor"}
+                    />
+                    <text x={505} y={30 + i * 50} fill="currentColor">
+                      {x.title.slice(0, 40)}
+                    </text>
+                  </g>
+                ))}
+                <text
+                  x={10}
+                  y={Math.max(70, graph.length * 25)}
+                  fill="currentColor"
+                >
+                  {center?.title.slice(0, 30) || "Cybersecurity"}
+                </text>
+              </svg>
+              {center && (
+                <div className="row">
+                  <button onClick={() => open(center)}>
+                    Open {center.title}
+                  </button>
+                  <RecordActions row={center} />
+                </div>
+              )}
+            </section>
+          ) : (
+            <section className="panel">
+              <div className="actions">
+                <button
+                  onClick={() => {
+                    expand(101);
+                    toggle({});
+                  }}
+                >
+                  Expand all
+                </button>
+                <button
+                  onClick={() => {
+                    expand(0);
+                    toggle({});
+                  }}
+                >
+                  Collapse all
+                </button>
+                <select
+                  value={depth}
+                  aria-label="Expand depth"
+                  onChange={(e) => {
+                    expand(+e.target.value);
+                    toggle({});
+                  }}
+                >
+                  {[0, 1, 2, 3, 4, 101].map((x) => (
+                    <option key={x} value={x}>
+                      {x === 101 ? "All levels" : "Depth " + x}
+                    </option>
+                  ))}
+                </select>
+                <button onClick={() => pick(list.map((x) => x.id))}>
+                  Select results
+                </button>
+              </div>
+              <small className="my-3">
+                Drag onto a title to nest, or onto the row to reorder.
+              </small>
+              <div
+                className="scroll"
+                onKeyDown={(e) => {
+                  if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+                    e.preventDefault();
+                    const buttons = Array.from(
+                      e.currentTarget.querySelectorAll<HTMLButtonElement>(
+                        ".node .grow",
+                      ),
+                    );
+                    buttons[
+                      buttons.indexOf(
+                        document.activeElement as HTMLButtonElement,
+                      ) + (e.key === "ArrowUp" ? -1 : 1)
+                    ]?.focus();
+                  }
+                }}
+              >
+                <DndContext
+                  sensors={sensors}
+                  onDragEnd={({ active, over }) => {
+                    if (over) {
+                      const id = String(over.id);
+                      reorder(
+                        t.index.get(String(active.id))!,
+                        t.index.get(id.replace("in:", ""))!,
+                        id.startsWith("in:"),
+                      );
+                    }
+                  }}
+                >
+                  {visible.slice(0, limit).map((x) => {
+                    const level = Math.max(
+                        0,
+                        (t.path.get(x.id)?.length || 0) - (domain ? 1 : 0),
+                      ),
+                      expanded = filtered || (overrides[x.id] ?? level < depth);
+                    return (
+                      <Node
+                        key={x.id}
+                        {...{ x, expanded, level, search }}
+                        selected={selection.includes(x.id)}
+                        outline={view === "Outline"}
+                        select={() =>
+                          pick(
+                            selection.includes(x.id)
+                              ? selection.filter((id) => id !== x.id)
+                              : [...selection, x.id],
+                          )
+                        }
+                        toggle={() =>
+                          toggle({ ...overrides, [x.id]: !expanded })
+                        }
+                        move={(n) => {
+                          const a = t.children.get(x.parent)!;
+                          const y = a[a.indexOf(x) + n];
+                          if (y) reorder(x, y);
+                        }}
+                      />
+                    );
+                  })}
+                </DndContext>
+              </div>
+              {visible.length > limit && (
+                <button onClick={() => moreRows(limit + 100)}>
+                  Show more · {visible.length - limit} remaining
+                </button>
+              )}
+              {!visible.length && <Empty>No topics match these filters.</Empty>}
+            </section>
+          )}
+        </>
       )}
     </div>
   );

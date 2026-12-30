@@ -1,0 +1,3263 @@
+{
+  "purposes": [
+    "Establish the technical foundation required for every cybersecurity specialization.",
+    "Learn to identify, assess and validate security vulnerabilities in authorized environments.",
+    "Detect, investigate, prevent and respond to cybersecurity threats.",
+    "Connect offensive and defensive security to improve organizational security controls.",
+    "Build secure software products and prevent vulnerabilities throughout the development lifecycle.",
+    "Secure cloud infrastructure, deployment pipelines, containers and software supply chains.",
+    "Investigate cybersecurity incidents, analyze digital evidence and understand malicious software.",
+    "Manage organizational cybersecurity risk, policies, standards and regulatory obligations.",
+    "Develop knowledge of emerging and highly specialized cybersecurity disciplines."
+  ],
+  "domains": [
+    [
+      "1.1",
+      "Cybersecurity Fundamentals",
+      1,
+      [
+        [
+          "Security principles",
+          "Confidentiality",
+          "Integrity",
+          "Availability",
+          "CIA triad",
+          "Authenticity",
+          "Accountability",
+          "Non-repudiation"
+        ],
+        [
+          "Security terminology",
+          "Threat",
+          "Vulnerability",
+          "Exploit",
+          "Risk",
+          "Likelihood",
+          "Impact",
+          "Attack surface",
+          "Attack vector",
+          "CVE",
+          "CWE",
+          "CVSS",
+          "IOC",
+          "IOA",
+          "TTP"
+        ],
+        [
+          "Security controls",
+          "Preventive controls",
+          "Detective controls",
+          "Corrective controls",
+          "Administrative controls",
+          "Technical controls",
+          "Physical controls"
+        ],
+        [
+          "Security principles and architecture",
+          "Defence in depth",
+          "Least privilege",
+          "Zero Trust",
+          "Security baselines",
+          "Separation of duties"
+        ],
+        [
+          "Cyber threats",
+          "Phishing",
+          "Spear phishing",
+          "Social engineering",
+          "Malware",
+          "Ransomware",
+          "Insider threats",
+          "Denial of service",
+          "Man-in-the-middle attacks",
+          "Supply chain attacks",
+          "Zero-day vulnerabilities",
+          "Advanced persistent threats"
+        ]
+      ]
+    ],
+    [
+      "1.2",
+      "Computer Networking",
+      2,
+      [
+        [
+          "OSI model",
+          "Physical layer",
+          "Data link layer",
+          "Network layer",
+          "Transport layer",
+          "Session layer",
+          "Presentation layer",
+          "Application layer"
+        ],
+        [
+          "TCP/IP model"
+        ],
+        [
+          "Network addressing",
+          "IPv4",
+          "IPv6",
+          "MAC addresses",
+          "Public IP addresses",
+          "Private IP addresses",
+          "Subnetting",
+          "CIDR"
+        ],
+        [
+          "Transport protocols",
+          "TCP",
+          "UDP",
+          "TCP three-way handshake",
+          "Ports",
+          "Sockets"
+        ],
+        [
+          "Network protocols",
+          "DNS",
+          "DHCP",
+          "ARP",
+          "ICMP",
+          "HTTP",
+          "HTTPS",
+          "FTP",
+          "SFTP",
+          "SSH",
+          "Telnet",
+          "SMTP",
+          "POP3",
+          "IMAP",
+          "SMB",
+          "LDAP",
+          "SNMP",
+          "TLS"
+        ],
+        [
+          "Network infrastructure",
+          "Routers",
+          "Switches",
+          "NAT",
+          "PAT",
+          "Firewalls",
+          "VPN",
+          "Forward proxies",
+          "Reverse proxies",
+          "VLAN",
+          "DMZ",
+          "Network segmentation",
+          "IDS",
+          "IPS",
+          "WAF",
+          "Network access control"
+        ],
+        [
+          "Network analysis tools",
+          "Wireshark",
+          "Nmap",
+          "tcpdump",
+          "Ping",
+          "Traceroute",
+          "nslookup",
+          "dig",
+          "Netstat",
+          "ss",
+          "Packet capture analysis"
+        ]
+      ]
+    ],
+    [
+      "1.3",
+      "Linux and Windows",
+      3,
+      [
+        [
+          "Linux fundamentals",
+          "Linux architecture",
+          "Filesystem",
+          "Terminal commands",
+          "Users and groups",
+          "Permissions",
+          "Ownership",
+          "sudo",
+          "Root privileges",
+          "Processes",
+          "Services",
+          "Package management",
+          "Environment variables",
+          "SSH",
+          "System logs",
+          "Cron jobs"
+        ],
+        [
+          "Linux security",
+          "System hardening",
+          "SUID and SGID",
+          "Linux capabilities",
+          "SELinux",
+          "AppArmor",
+          "iptables",
+          "nftables",
+          "Auditd",
+          "File integrity monitoring"
+        ],
+        [
+          "Windows fundamentals",
+          "Windows architecture",
+          "NTFS permissions",
+          "Registry",
+          "Services",
+          "Task Scheduler",
+          "Local users and groups",
+          "Event Viewer",
+          "PowerShell",
+          "Windows Defender",
+          "Windows Firewall",
+          "Windows hardening"
+        ],
+        [
+          "Active Directory fundamentals",
+          "Domains",
+          "Forests",
+          "Domain controllers",
+          "Organizational units",
+          "Group Policy",
+          "Kerberos",
+          "NTLM",
+          "LDAP",
+          "Service accounts",
+          "Trust relationships"
+        ]
+      ]
+    ],
+    [
+      "1.4",
+      "Programming and Security Automation",
+      4,
+      [
+        [
+          "Python",
+          "Variables",
+          "Data structures",
+          "Functions",
+          "Modules",
+          "File handling",
+          "Exception handling",
+          "Regular expressions",
+          "HTTP requests",
+          "JSON",
+          "CSV",
+          "Socket programming",
+          "Log parsing",
+          "Security automation",
+          "Report generation"
+        ],
+        [
+          "Bash scripting"
+        ],
+        [
+          "PowerShell scripting"
+        ],
+        [
+          "JavaScript"
+        ],
+        [
+          "HTML"
+        ],
+        [
+          "DOM"
+        ],
+        [
+          "SQL"
+        ],
+        [
+          "C and C++ fundamentals"
+        ],
+        [
+          "Memory management"
+        ],
+        [
+          "Git"
+        ],
+        [
+          "GitHub"
+        ],
+        [
+          "API integration"
+        ],
+        [
+          "Automated testing"
+        ],
+        [
+          "Secure coding"
+        ]
+      ]
+    ],
+    [
+      "1.5",
+      "Cryptography",
+      5,
+      [
+        [
+          "Cryptographic fundamentals",
+          "Plaintext",
+          "Ciphertext",
+          "Symmetric encryption",
+          "Asymmetric encryption",
+          "AES",
+          "RSA",
+          "ECC",
+          "Hashing",
+          "SHA-256",
+          "SHA-3",
+          "Salting",
+          "Password hashing",
+          "HMAC",
+          "Digital signatures"
+        ],
+        [
+          "Applied cryptography",
+          "Public keys",
+          "Private keys",
+          "PKI",
+          "Digital certificates",
+          "Certificate authorities",
+          "TLS handshake",
+          "Certificate validation",
+          "Key exchange",
+          "Key management",
+          "Encryption at rest",
+          "Encryption in transit"
+        ],
+        [
+          "Advanced cryptography",
+          "Forward secrecy",
+          "Secure random number generation",
+          "Hardware security modules",
+          "Post-quantum cryptography",
+          "Cryptographic implementation auditing"
+        ]
+      ]
+    ],
+    [
+      "2.1",
+      "Ethical Hacking",
+      6,
+      [
+        [
+          "Ethical hacking fundamentals"
+        ],
+        [
+          "Legal and ethical boundaries"
+        ],
+        [
+          "Authorization"
+        ],
+        [
+          "Scope definition"
+        ],
+        [
+          "Rules of engagement"
+        ],
+        [
+          "Black-box testing"
+        ],
+        [
+          "White-box testing"
+        ],
+        [
+          "Grey-box testing"
+        ],
+        [
+          "Responsible disclosure"
+        ],
+        [
+          "Penetration testing lifecycle"
+        ]
+      ]
+    ],
+    [
+      "2.2",
+      "Reconnaissance and OSINT",
+      6,
+      [
+        [
+          "Passive reconnaissance"
+        ],
+        [
+          "Active reconnaissance"
+        ],
+        [
+          "Public information analysis"
+        ],
+        [
+          "Asset discovery"
+        ],
+        [
+          "DNS enumeration"
+        ],
+        [
+          "Technology fingerprinting"
+        ],
+        [
+          "Attack surface mapping"
+        ],
+        [
+          "Shodan fundamentals"
+        ],
+        [
+          "theHarvester fundamentals"
+        ]
+      ]
+    ],
+    [
+      "2.3",
+      "Vulnerability Assessment",
+      6,
+      [
+        [
+          "Port scanning"
+        ],
+        [
+          "Service identification"
+        ],
+        [
+          "Vulnerability scanning"
+        ],
+        [
+          "Manual verification"
+        ],
+        [
+          "Vulnerability classification"
+        ],
+        [
+          "False-positive validation"
+        ],
+        [
+          "CVSS scoring"
+        ],
+        [
+          "Nessus"
+        ],
+        [
+          "OpenVAS"
+        ],
+        [
+          "Nuclei"
+        ],
+        [
+          "Vulnerability reporting"
+        ],
+        [
+          "Remediation verification"
+        ]
+      ]
+    ],
+    [
+      "2.4",
+      "Network Penetration Testing",
+      6,
+      [
+        [
+          "Network enumeration"
+        ],
+        [
+          "Network service vulnerabilities"
+        ],
+        [
+          "SMB security"
+        ],
+        [
+          "SSH security"
+        ],
+        [
+          "FTP security"
+        ],
+        [
+          "Password auditing in authorized labs"
+        ],
+        [
+          "Metasploit fundamentals"
+        ],
+        [
+          "Linux privilege escalation concepts"
+        ],
+        [
+          "Windows privilege escalation concepts"
+        ],
+        [
+          "Network segmentation validation"
+        ],
+        [
+          "Network access control testing"
+        ]
+      ]
+    ],
+    [
+      "2.5",
+      "Web Penetration Testing",
+      7,
+      [
+        [
+          "HTTP request analysis"
+        ],
+        [
+          "Burp Suite"
+        ],
+        [
+          "OWASP ZAP"
+        ],
+        [
+          "OWASP Top 10"
+        ],
+        [
+          "SQL injection"
+        ],
+        [
+          "NoSQL injection"
+        ],
+        [
+          "Cross-site scripting",
+          "Reflected XSS",
+          "Stored XSS",
+          "DOM-based XSS"
+        ],
+        [
+          "CSRF"
+        ],
+        [
+          "IDOR"
+        ],
+        [
+          "Broken access control"
+        ],
+        [
+          "Authentication vulnerabilities"
+        ],
+        [
+          "Session management vulnerabilities"
+        ],
+        [
+          "JWT security"
+        ],
+        [
+          "OAuth security"
+        ],
+        [
+          "MFA security"
+        ],
+        [
+          "SSRF"
+        ],
+        [
+          "XXE"
+        ],
+        [
+          "Path traversal"
+        ],
+        [
+          "File inclusion"
+        ],
+        [
+          "Insecure file uploads"
+        ],
+        [
+          "OS command injection"
+        ],
+        [
+          "Server-side template injection"
+        ],
+        [
+          "Insecure deserialization"
+        ],
+        [
+          "Clickjacking"
+        ],
+        [
+          "CORS vulnerabilities"
+        ],
+        [
+          "Information disclosure"
+        ],
+        [
+          "Security misconfiguration"
+        ],
+        [
+          "HTTP request smuggling"
+        ],
+        [
+          "HTTP host header attacks"
+        ],
+        [
+          "Web cache poisoning"
+        ],
+        [
+          "Web cache deception"
+        ],
+        [
+          "Prototype pollution"
+        ],
+        [
+          "Race conditions"
+        ],
+        [
+          "Business logic vulnerabilities"
+        ],
+        [
+          "WebSocket security"
+        ]
+      ]
+    ],
+    [
+      "2.6",
+      "API Penetration Testing",
+      8,
+      [
+        [
+          "REST API testing"
+        ],
+        [
+          "GraphQL security testing"
+        ],
+        [
+          "API authentication"
+        ],
+        [
+          "API authorization"
+        ],
+        [
+          "API keys"
+        ],
+        [
+          "Bearer tokens"
+        ],
+        [
+          "OWASP API Security Top 10",
+          "Broken object-level authorization",
+          "Broken authentication",
+          "Broken object property-level authorization",
+          "Unrestricted resource consumption",
+          "Broken function-level authorization",
+          "Sensitive business flow abuse",
+          "SSRF",
+          "Security misconfiguration",
+          "Improper inventory management",
+          "Unsafe consumption of APIs"
+        ],
+        [
+          "Mass assignment"
+        ],
+        [
+          "Rate limiting"
+        ],
+        [
+          "Schema validation"
+        ],
+        [
+          "Webhook security"
+        ],
+        [
+          "Replay protection"
+        ],
+        [
+          "Idempotency"
+        ],
+        [
+          "API fuzz testing"
+        ],
+        [
+          "API gateway security"
+        ]
+      ]
+    ],
+    [
+      "2.7",
+      "Mobile Penetration Testing",
+      9,
+      [
+        [
+          "Android architecture"
+        ],
+        [
+          "iOS architecture"
+        ],
+        [
+          "APK structure"
+        ],
+        [
+          "Application permissions"
+        ],
+        [
+          "Application sandboxing"
+        ],
+        [
+          "Android Manifest"
+        ],
+        [
+          "Mobile authentication"
+        ],
+        [
+          "Insecure local storage"
+        ],
+        [
+          "Sensitive data leakage"
+        ],
+        [
+          "Insecure network communication"
+        ],
+        [
+          "Certificate pinning concepts"
+        ],
+        [
+          "WebView security"
+        ],
+        [
+          "Deep link security"
+        ],
+        [
+          "Hardcoded secrets"
+        ],
+        [
+          "Mobile API security"
+        ],
+        [
+          "OWASP MASVS"
+        ],
+        [
+          "OWASP MASTG"
+        ],
+        [
+          "MobSF"
+        ],
+        [
+          "JADX"
+        ],
+        [
+          "APKTool"
+        ],
+        [
+          "ADB"
+        ],
+        [
+          "Frida"
+        ],
+        [
+          "Static application analysis"
+        ],
+        [
+          "Dynamic application analysis"
+        ]
+      ]
+    ],
+    [
+      "2.8",
+      "Active Directory Security Assessment",
+      3,
+      [
+        [
+          "Enterprise identity architecture"
+        ],
+        [
+          "Active Directory enumeration concepts"
+        ],
+        [
+          "Kerberos security"
+        ],
+        [
+          "NTLM security"
+        ],
+        [
+          "Service account security"
+        ],
+        [
+          "Group Policy security"
+        ],
+        [
+          "Trust relationship assessment"
+        ],
+        [
+          "Privilege escalation concepts"
+        ],
+        [
+          "Lateral movement concepts"
+        ],
+        [
+          "BloodHound fundamentals"
+        ],
+        [
+          "Impacket fundamentals"
+        ],
+        [
+          "Active Directory hardening"
+        ]
+      ]
+    ],
+    [
+      "2.9",
+      "Advanced Red Team Operations",
+      6,
+      [
+        [
+          "Red Team engagement planning"
+        ],
+        [
+          "Adversary emulation"
+        ],
+        [
+          "Enterprise attack paths"
+        ],
+        [
+          "Authorized attack simulation"
+        ],
+        [
+          "Command and control concepts"
+        ],
+        [
+          "Operational security"
+        ],
+        [
+          "Authorized social engineering assessment"
+        ],
+        [
+          "Security control validation"
+        ],
+        [
+          "Detection validation"
+        ],
+        [
+          "Red Team reporting"
+        ]
+      ]
+    ],
+    [
+      "2.10",
+      "VAPT Reporting",
+      22,
+      [
+        [
+          "Executive summaries"
+        ],
+        [
+          "Technical findings"
+        ],
+        [
+          "Vulnerability evidence"
+        ],
+        [
+          "Severity classification"
+        ],
+        [
+          "CVSS scoring"
+        ],
+        [
+          "Impact analysis"
+        ],
+        [
+          "Root cause analysis"
+        ],
+        [
+          "Remediation recommendations"
+        ],
+        [
+          "Retesting"
+        ],
+        [
+          "Professional penetration testing reports"
+        ]
+      ]
+    ],
+    [
+      "3.1",
+      "Security Operations Centre",
+      10,
+      [
+        [
+          "SOC architecture"
+        ],
+        [
+          "SOC Level 1"
+        ],
+        [
+          "SOC Level 2"
+        ],
+        [
+          "SOC Level 3"
+        ],
+        [
+          "Security monitoring"
+        ],
+        [
+          "Security events"
+        ],
+        [
+          "Security incidents"
+        ],
+        [
+          "Alert triage"
+        ],
+        [
+          "Alert classification"
+        ],
+        [
+          "Alert prioritization"
+        ],
+        [
+          "Escalation procedures"
+        ],
+        [
+          "SOC playbooks"
+        ],
+        [
+          "SOC metrics"
+        ]
+      ]
+    ],
+    [
+      "3.2",
+      "SIEM",
+      10,
+      [
+        [
+          "Log collection"
+        ],
+        [
+          "Log ingestion"
+        ],
+        [
+          "Log parsing"
+        ],
+        [
+          "Log normalization"
+        ],
+        [
+          "Log correlation"
+        ],
+        [
+          "Alert rules"
+        ],
+        [
+          "Security dashboards"
+        ],
+        [
+          "Splunk"
+        ],
+        [
+          "Wazuh"
+        ],
+        [
+          "Elastic Security"
+        ],
+        [
+          "Microsoft Sentinel"
+        ],
+        [
+          "SIEM investigation"
+        ],
+        [
+          "False-positive management"
+        ]
+      ]
+    ],
+    [
+      "3.3",
+      "Log Analysis",
+      10,
+      [
+        [
+          "Windows event logs"
+        ],
+        [
+          "Linux authentication logs"
+        ],
+        [
+          "DNS logs"
+        ],
+        [
+          "Firewall logs"
+        ],
+        [
+          "Proxy logs"
+        ],
+        [
+          "Web server logs"
+        ],
+        [
+          "Application logs"
+        ],
+        [
+          "Database audit logs"
+        ],
+        [
+          "Cloud audit logs"
+        ],
+        [
+          "Authentication failure analysis"
+        ],
+        [
+          "Suspicious process analysis"
+        ],
+        [
+          "Log correlation"
+        ],
+        [
+          "Timeline construction"
+        ]
+      ]
+    ],
+    [
+      "3.4",
+      "Endpoint Security",
+      10,
+      [
+        [
+          "Antivirus"
+        ],
+        [
+          "EDR"
+        ],
+        [
+          "XDR"
+        ],
+        [
+          "Endpoint monitoring"
+        ],
+        [
+          "Endpoint hardening"
+        ],
+        [
+          "Endpoint isolation"
+        ],
+        [
+          "Sysmon"
+        ],
+        [
+          "Process monitoring"
+        ],
+        [
+          "File integrity monitoring"
+        ],
+        [
+          "Application allowlisting"
+        ],
+        [
+          "Endpoint investigation"
+        ]
+      ]
+    ],
+    [
+      "3.5",
+      "Network Defence",
+      10,
+      [
+        [
+          "Network security monitoring"
+        ],
+        [
+          "IDS"
+        ],
+        [
+          "IPS"
+        ],
+        [
+          "NDR"
+        ],
+        [
+          "Snort"
+        ],
+        [
+          "Suricata"
+        ],
+        [
+          "Firewall monitoring"
+        ],
+        [
+          "Network segmentation"
+        ],
+        [
+          "DNS security"
+        ],
+        [
+          "Email security"
+        ],
+        [
+          "DDoS protection"
+        ],
+        [
+          "Network anomaly detection"
+        ]
+      ]
+    ],
+    [
+      "3.6",
+      "Threat Intelligence",
+      11,
+      [
+        [
+          "Strategic intelligence"
+        ],
+        [
+          "Tactical intelligence"
+        ],
+        [
+          "Operational intelligence"
+        ],
+        [
+          "Technical intelligence"
+        ],
+        [
+          "Threat actors"
+        ],
+        [
+          "IOCs"
+        ],
+        [
+          "IOAs"
+        ],
+        [
+          "TTPs"
+        ],
+        [
+          "MITRE ATT&CK"
+        ],
+        [
+          "Cyber Kill Chain"
+        ],
+        [
+          "Diamond Model"
+        ],
+        [
+          "VirusTotal"
+        ],
+        [
+          "AbuseIPDB"
+        ],
+        [
+          "AlienVault OTX"
+        ],
+        [
+          "MISP"
+        ],
+        [
+          "STIX"
+        ],
+        [
+          "TAXII"
+        ],
+        [
+          "Intelligence enrichment"
+        ]
+      ]
+    ],
+    [
+      "3.7",
+      "Threat Hunting",
+      11,
+      [
+        [
+          "Hypothesis-driven hunting"
+        ],
+        [
+          "Behavioural baselines"
+        ],
+        [
+          "Anomaly detection"
+        ],
+        [
+          "Endpoint telemetry"
+        ],
+        [
+          "Network telemetry"
+        ],
+        [
+          "Cloud telemetry"
+        ],
+        [
+          "Hunting queries"
+        ],
+        [
+          "Persistence detection"
+        ],
+        [
+          "Suspicious authentication analysis"
+        ],
+        [
+          "Hunt documentation"
+        ],
+        [
+          "Detection improvement"
+        ]
+      ]
+    ],
+    [
+      "3.8",
+      "Incident Response",
+      12,
+      [
+        [
+          "Preparation"
+        ],
+        [
+          "Detection"
+        ],
+        [
+          "Analysis"
+        ],
+        [
+          "Containment"
+        ],
+        [
+          "Eradication"
+        ],
+        [
+          "Recovery"
+        ],
+        [
+          "Post-incident review"
+        ],
+        [
+          "Incident severity"
+        ],
+        [
+          "Incident communication"
+        ],
+        [
+          "Phishing investigation"
+        ],
+        [
+          "Ransomware investigation"
+        ],
+        [
+          "Compromised account investigation"
+        ],
+        [
+          "Data breach investigation"
+        ],
+        [
+          "Malware alert investigation"
+        ],
+        [
+          "Evidence preservation"
+        ],
+        [
+          "Root cause analysis"
+        ],
+        [
+          "Incident timelines"
+        ],
+        [
+          "Incident response playbooks"
+        ],
+        [
+          "SOAR"
+        ],
+        [
+          "Tabletop exercises"
+        ]
+      ]
+    ],
+    [
+      "3.9",
+      "Security Hardening",
+      10,
+      [
+        [
+          "Operating system hardening"
+        ],
+        [
+          "Network hardening"
+        ],
+        [
+          "Endpoint hardening"
+        ],
+        [
+          "Identity hardening"
+        ],
+        [
+          "Application hardening"
+        ],
+        [
+          "Patch management"
+        ],
+        [
+          "Vulnerability management"
+        ],
+        [
+          "Security baselines"
+        ],
+        [
+          "CIS Benchmarks"
+        ],
+        [
+          "Data loss prevention"
+        ],
+        [
+          "Backup security"
+        ]
+      ]
+    ],
+    [
+      "4.1",
+      "Purple Team Fundamentals",
+      18,
+      [
+        [
+          "Red Team and Blue Team collaboration"
+        ],
+        [
+          "Security validation"
+        ],
+        [
+          "Adversary emulation planning"
+        ],
+        [
+          "Attack and defence mapping"
+        ],
+        [
+          "Security control effectiveness"
+        ],
+        [
+          "Detection coverage assessment"
+        ],
+        [
+          "Security gap analysis"
+        ]
+      ]
+    ],
+    [
+      "4.2",
+      "Detection Engineering",
+      18,
+      [
+        [
+          "Detection rule development"
+        ],
+        [
+          "Behaviour-based detection"
+        ],
+        [
+          "Signature-based detection"
+        ],
+        [
+          "Sigma rules"
+        ],
+        [
+          "YARA rules"
+        ],
+        [
+          "SIEM correlation rules"
+        ],
+        [
+          "Detection testing"
+        ],
+        [
+          "False-positive reduction"
+        ],
+        [
+          "Detection tuning"
+        ],
+        [
+          "Detection coverage metrics"
+        ],
+        [
+          "Detection-as-code"
+        ]
+      ]
+    ],
+    [
+      "4.3",
+      "MITRE ATT&CK",
+      18,
+      [
+        [
+          "ATT&CK tactics"
+        ],
+        [
+          "ATT&CK techniques"
+        ],
+        [
+          "ATT&CK sub-techniques"
+        ],
+        [
+          "Enterprise ATT&CK"
+        ],
+        [
+          "ATT&CK Navigator"
+        ],
+        [
+          "Technique mapping"
+        ],
+        [
+          "Detection mapping"
+        ],
+        [
+          "Coverage heatmaps"
+        ],
+        [
+          "Defensive mitigation mapping"
+        ]
+      ]
+    ],
+    [
+      "4.4",
+      "Security Control Validation",
+      18,
+      [
+        [
+          "Breach and attack simulation"
+        ],
+        [
+          "Atomic Red Team"
+        ],
+        [
+          "MITRE CALDERA fundamentals"
+        ],
+        [
+          "Authorized attack simulation"
+        ],
+        [
+          "Detection validation"
+        ],
+        [
+          "Preventive control testing"
+        ],
+        [
+          "Continuous security validation"
+        ],
+        [
+          "Security regression testing"
+        ]
+      ]
+    ],
+    [
+      "4.5",
+      "Purple Team Reporting",
+      18,
+      [
+        [
+          "Attack simulation results"
+        ],
+        [
+          "Detection effectiveness"
+        ],
+        [
+          "Security control gaps"
+        ],
+        [
+          "Coverage analysis"
+        ],
+        [
+          "Remediation priorities"
+        ],
+        [
+          "Retesting"
+        ],
+        [
+          "Continuous improvement"
+        ]
+      ]
+    ],
+    [
+      "5.1",
+      "Application Security",
+      17,
+      [
+        [
+          "OWASP Top 10"
+        ],
+        [
+          "OWASP ASVS"
+        ],
+        [
+          "OWASP WSTG"
+        ],
+        [
+          "Secure SDLC"
+        ],
+        [
+          "Security requirements"
+        ],
+        [
+          "Security architecture reviews"
+        ],
+        [
+          "Secure code review"
+        ],
+        [
+          "Application security testing"
+        ],
+        [
+          "Vulnerability management"
+        ],
+        [
+          "Security regression testing"
+        ]
+      ]
+    ],
+    [
+      "5.2",
+      "Secure Software Development",
+      17,
+      [
+        [
+          "Input validation"
+        ],
+        [
+          "Output encoding"
+        ],
+        [
+          "Parameterized queries"
+        ],
+        [
+          "Secure error handling"
+        ],
+        [
+          "Secure authentication"
+        ],
+        [
+          "Secure authorization"
+        ],
+        [
+          "Secure session management"
+        ],
+        [
+          "Secure file handling"
+        ],
+        [
+          "Secure configuration"
+        ],
+        [
+          "Secrets management"
+        ],
+        [
+          "Security headers"
+        ],
+        [
+          "Content Security Policy"
+        ],
+        [
+          "CORS configuration"
+        ],
+        [
+          "Secure API development"
+        ],
+        [
+          "Business logic protection"
+        ]
+      ]
+    ],
+    [
+      "5.3",
+      "Database Security",
+      17,
+      [
+        [
+          "Database authentication"
+        ],
+        [
+          "Database authorization"
+        ],
+        [
+          "RBAC"
+        ],
+        [
+          "Row Level Security"
+        ],
+        [
+          "SQL injection prevention"
+        ],
+        [
+          "Database encryption"
+        ],
+        [
+          "Database audit logging"
+        ],
+        [
+          "Tenant isolation"
+        ],
+        [
+          "Database backup security"
+        ],
+        [
+          "PostgreSQL security"
+        ],
+        [
+          "Supabase security"
+        ],
+        [
+          "Data integrity"
+        ],
+        [
+          "Least-privilege database access"
+        ]
+      ]
+    ],
+    [
+      "5.4",
+      "Identity and Access Management",
+      17,
+      [
+        [
+          "Identification"
+        ],
+        [
+          "Authentication"
+        ],
+        [
+          "Authorization"
+        ],
+        [
+          "Accounting"
+        ],
+        [
+          "RBAC"
+        ],
+        [
+          "ABAC"
+        ],
+        [
+          "MFA"
+        ],
+        [
+          "SSO"
+        ],
+        [
+          "SAML"
+        ],
+        [
+          "OAuth 2.0"
+        ],
+        [
+          "OpenID Connect"
+        ],
+        [
+          "Privileged access management"
+        ],
+        [
+          "Identity lifecycle"
+        ],
+        [
+          "Service identities"
+        ],
+        [
+          "Access reviews"
+        ],
+        [
+          "Zero Trust"
+        ]
+      ]
+    ],
+    [
+      "5.5",
+      "Threat Modelling",
+      17,
+      [
+        [
+          "Data flow diagrams"
+        ],
+        [
+          "Trust boundaries"
+        ],
+        [
+          "Asset identification"
+        ],
+        [
+          "Threat identification"
+        ],
+        [
+          "STRIDE"
+        ],
+        [
+          "Attack trees"
+        ],
+        [
+          "Abuse cases"
+        ],
+        [
+          "Threat prioritization"
+        ],
+        [
+          "Mitigation design"
+        ],
+        [
+          "Threat model validation"
+        ]
+      ]
+    ],
+    [
+      "5.6",
+      "Product Security Engineering",
+      17,
+      [
+        [
+          "Product security requirements"
+        ],
+        [
+          "Security architecture"
+        ],
+        [
+          "Security design patterns"
+        ],
+        [
+          "Security feature reviews"
+        ],
+        [
+          "Security testing"
+        ],
+        [
+          "Vulnerability disclosure programmes"
+        ],
+        [
+          "Product vulnerability management"
+        ],
+        [
+          "Privacy by design"
+        ],
+        [
+          "Secure defaults"
+        ],
+        [
+          "Security incident coordination"
+        ]
+      ]
+    ],
+    [
+      "6.1",
+      "Cloud Fundamentals",
+      15,
+      [
+        [
+          "IaaS"
+        ],
+        [
+          "PaaS"
+        ],
+        [
+          "SaaS"
+        ],
+        [
+          "Shared responsibility model"
+        ],
+        [
+          "Cloud networking"
+        ],
+        [
+          "Virtual machines"
+        ],
+        [
+          "Object storage"
+        ],
+        [
+          "Cloud databases"
+        ],
+        [
+          "Cloud IAM"
+        ],
+        [
+          "Cloud encryption"
+        ],
+        [
+          "Cloud logging"
+        ]
+      ]
+    ],
+    [
+      "6.2",
+      "AWS Security",
+      15,
+      [
+        [
+          "AWS IAM"
+        ],
+        [
+          "VPC security"
+        ],
+        [
+          "Security groups"
+        ],
+        [
+          "Network ACLs"
+        ],
+        [
+          "S3 security"
+        ],
+        [
+          "AWS KMS"
+        ],
+        [
+          "CloudTrail"
+        ],
+        [
+          "GuardDuty"
+        ],
+        [
+          "Security Hub"
+        ],
+        [
+          "AWS Config"
+        ],
+        [
+          "Secrets Manager"
+        ],
+        [
+          "CloudWatch security monitoring"
+        ]
+      ]
+    ],
+    [
+      "6.3",
+      "Azure Security",
+      15,
+      [
+        [
+          "Microsoft Entra ID"
+        ],
+        [
+          "Azure RBAC"
+        ],
+        [
+          "Network security groups"
+        ],
+        [
+          "Azure Key Vault"
+        ],
+        [
+          "Defender for Cloud"
+        ],
+        [
+          "Microsoft Sentinel"
+        ],
+        [
+          "Azure Policy"
+        ],
+        [
+          "Azure Monitor"
+        ],
+        [
+          "Azure Storage security"
+        ]
+      ]
+    ],
+    [
+      "6.4",
+      "Google Cloud Security",
+      15,
+      [
+        [
+          "Google Cloud IAM"
+        ],
+        [
+          "VPC security"
+        ],
+        [
+          "Cloud Storage security"
+        ],
+        [
+          "Cloud KMS"
+        ],
+        [
+          "Security Command Center"
+        ],
+        [
+          "Cloud Audit Logs"
+        ],
+        [
+          "Organization policies"
+        ]
+      ]
+    ],
+    [
+      "6.5",
+      "Cloud Security Engineering",
+      15,
+      [
+        [
+          "Cloud misconfigurations"
+        ],
+        [
+          "Excessive IAM permissions"
+        ],
+        [
+          "Public storage exposure"
+        ],
+        [
+          "CSPM"
+        ],
+        [
+          "CWPP"
+        ],
+        [
+          "CNAPP"
+        ],
+        [
+          "Prowler"
+        ],
+        [
+          "ScoutSuite"
+        ],
+        [
+          "Cloud incident response"
+        ],
+        [
+          "Cloud threat modelling"
+        ],
+        [
+          "Infrastructure security reviews"
+        ]
+      ]
+    ],
+    [
+      "6.6",
+      "DevSecOps",
+      16,
+      [
+        [
+          "Secure SDLC"
+        ],
+        [
+          "Shift-left security"
+        ],
+        [
+          "CI/CD security"
+        ],
+        [
+          "GitHub Actions security"
+        ],
+        [
+          "Security gates"
+        ],
+        [
+          "Infrastructure as Code"
+        ],
+        [
+          "Automated security testing"
+        ],
+        [
+          "Security regression testing"
+        ],
+        [
+          "Deployment security"
+        ],
+        [
+          "Continuous security monitoring"
+        ]
+      ]
+    ],
+    [
+      "6.7",
+      "Security Testing Automation",
+      16,
+      [
+        [
+          "SAST"
+        ],
+        [
+          "DAST"
+        ],
+        [
+          "SCA"
+        ],
+        [
+          "IAST"
+        ],
+        [
+          "Secret scanning"
+        ],
+        [
+          "Dependency scanning"
+        ],
+        [
+          "SBOM"
+        ],
+        [
+          "Semgrep"
+        ],
+        [
+          "SonarQube"
+        ],
+        [
+          "Gitleaks"
+        ],
+        [
+          "TruffleHog"
+        ],
+        [
+          "Trivy"
+        ],
+        [
+          "OWASP ZAP automation"
+        ]
+      ]
+    ],
+    [
+      "6.8",
+      "Docker Security",
+      16,
+      [
+        [
+          "Container architecture"
+        ],
+        [
+          "Container isolation"
+        ],
+        [
+          "Secure Dockerfiles"
+        ],
+        [
+          "Image scanning"
+        ],
+        [
+          "Non-root containers"
+        ],
+        [
+          "Container capabilities"
+        ],
+        [
+          "Container secrets"
+        ],
+        [
+          "Runtime security"
+        ],
+        [
+          "Container registry security"
+        ]
+      ]
+    ],
+    [
+      "6.9",
+      "Kubernetes Security",
+      16,
+      [
+        [
+          "Kubernetes architecture"
+        ],
+        [
+          "Kubernetes RBAC"
+        ],
+        [
+          "Pod Security Standards"
+        ],
+        [
+          "Network policies"
+        ],
+        [
+          "Secrets management"
+        ],
+        [
+          "Admission controllers"
+        ],
+        [
+          "Kubernetes audit logs"
+        ],
+        [
+          "Cluster hardening"
+        ],
+        [
+          "Falco"
+        ],
+        [
+          "Kubernetes supply chain security"
+        ]
+      ]
+    ],
+    [
+      "6.10",
+      "Software Supply Chain Security",
+      16,
+      [
+        [
+          "Dependency integrity"
+        ],
+        [
+          "Package signing"
+        ],
+        [
+          "Artifact signing"
+        ],
+        [
+          "Build provenance"
+        ],
+        [
+          "SLSA"
+        ],
+        [
+          "SBOM management"
+        ],
+        [
+          "Dependency confusion concepts"
+        ],
+        [
+          "Typosquatting concepts"
+        ],
+        [
+          "Third-party dependency risk"
+        ],
+        [
+          "Software integrity verification"
+        ]
+      ]
+    ],
+    [
+      "7.1",
+      "Digital Forensics Fundamentals",
+      13,
+      [
+        [
+          "Digital evidence"
+        ],
+        [
+          "Chain of custody"
+        ],
+        [
+          "Evidence preservation"
+        ],
+        [
+          "Forensic imaging"
+        ],
+        [
+          "Evidence hashing"
+        ],
+        [
+          "Write blockers"
+        ],
+        [
+          "File system analysis"
+        ],
+        [
+          "Deleted file recovery"
+        ],
+        [
+          "Timeline analysis"
+        ]
+      ]
+    ],
+    [
+      "7.2",
+      "Computer Forensics",
+      13,
+      [
+        [
+          "Disk forensics"
+        ],
+        [
+          "Memory forensics"
+        ],
+        [
+          "Windows Registry forensics"
+        ],
+        [
+          "Browser forensics"
+        ],
+        [
+          "USB device artefacts"
+        ],
+        [
+          "Email forensics"
+        ],
+        [
+          "Linux artefacts"
+        ],
+        [
+          "Autopsy"
+        ],
+        [
+          "FTK Imager"
+        ],
+        [
+          "Volatility"
+        ]
+      ]
+    ],
+    [
+      "7.3",
+      "Advanced Forensics",
+      13,
+      [
+        [
+          "Network forensics"
+        ],
+        [
+          "Mobile forensics"
+        ],
+        [
+          "Cloud forensics"
+        ],
+        [
+          "Ransomware forensics"
+        ],
+        [
+          "Anti-forensics concepts"
+        ],
+        [
+          "Evidence correlation"
+        ],
+        [
+          "Forensic reporting"
+        ],
+        [
+          "Evidence admissibility fundamentals"
+        ]
+      ]
+    ],
+    [
+      "7.4",
+      "Malware Fundamentals",
+      14,
+      [
+        [
+          "Viruses"
+        ],
+        [
+          "Worms"
+        ],
+        [
+          "Trojans"
+        ],
+        [
+          "Ransomware"
+        ],
+        [
+          "Spyware"
+        ],
+        [
+          "Rootkits"
+        ],
+        [
+          "Botnets"
+        ],
+        [
+          "Fileless malware"
+        ],
+        [
+          "Malware behaviour"
+        ],
+        [
+          "Malware indicators"
+        ],
+        [
+          "Isolated analysis environments"
+        ]
+      ]
+    ],
+    [
+      "7.5",
+      "Static Malware Analysis",
+      14,
+      [
+        [
+          "File hashes"
+        ],
+        [
+          "File signatures"
+        ],
+        [
+          "Strings analysis"
+        ],
+        [
+          "PE file format"
+        ],
+        [
+          "ELF file format"
+        ],
+        [
+          "Imported functions"
+        ],
+        [
+          "Entropy analysis"
+        ],
+        [
+          "YARA rules"
+        ],
+        [
+          "Packing concepts"
+        ],
+        [
+          "Obfuscation concepts"
+        ]
+      ]
+    ],
+    [
+      "7.6",
+      "Dynamic Malware Analysis",
+      14,
+      [
+        [
+          "Sandbox analysis"
+        ],
+        [
+          "Process monitoring"
+        ],
+        [
+          "Registry monitoring"
+        ],
+        [
+          "File system monitoring"
+        ],
+        [
+          "Network behaviour analysis"
+        ],
+        [
+          "Malware indicators"
+        ],
+        [
+          "REMnux"
+        ],
+        [
+          "FLARE-VM"
+        ],
+        [
+          "Behavioural reporting"
+        ]
+      ]
+    ],
+    [
+      "7.7",
+      "Reverse Engineering",
+      14,
+      [
+        [
+          "Assembly language"
+        ],
+        [
+          "CPU registers"
+        ],
+        [
+          "Stack"
+        ],
+        [
+          "Heap"
+        ],
+        [
+          "Memory architecture"
+        ],
+        [
+          "Disassembly"
+        ],
+        [
+          "Debugging"
+        ],
+        [
+          "Ghidra"
+        ],
+        [
+          "IDA Free"
+        ],
+        [
+          "x64dbg"
+        ],
+        [
+          "Control flow analysis"
+        ],
+        [
+          "Binary vulnerability fundamentals"
+        ]
+      ]
+    ],
+    [
+      "8.1",
+      "Security Governance",
+      19,
+      [
+        [
+          "Security policies"
+        ],
+        [
+          "Security standards"
+        ],
+        [
+          "Security procedures"
+        ],
+        [
+          "Security governance"
+        ],
+        [
+          "Roles and responsibilities"
+        ],
+        [
+          "Security awareness"
+        ],
+        [
+          "Asset classification"
+        ],
+        [
+          "Security programme management"
+        ]
+      ]
+    ],
+    [
+      "8.2",
+      "Risk Management",
+      19,
+      [
+        [
+          "Risk identification"
+        ],
+        [
+          "Risk assessment"
+        ],
+        [
+          "Risk treatment"
+        ],
+        [
+          "Risk acceptance"
+        ],
+        [
+          "Risk avoidance"
+        ],
+        [
+          "Risk transfer"
+        ],
+        [
+          "Risk mitigation"
+        ],
+        [
+          "Risk register"
+        ],
+        [
+          "Qualitative risk analysis"
+        ],
+        [
+          "Quantitative risk analysis"
+        ],
+        [
+          "Third-party risk"
+        ],
+        [
+          "Residual risk"
+        ],
+        [
+          "Business impact analysis"
+        ]
+      ]
+    ],
+    [
+      "8.3",
+      "Security Standards and Frameworks",
+      19,
+      [
+        [
+          "ISO 27001"
+        ],
+        [
+          "ISO 27002"
+        ],
+        [
+          "NIST Cybersecurity Framework"
+        ],
+        [
+          "NIST SP 800-53"
+        ],
+        [
+          "CIS Controls"
+        ],
+        [
+          "CIS Benchmarks"
+        ],
+        [
+          "SOC 2"
+        ],
+        [
+          "PCI DSS"
+        ],
+        [
+          "COBIT"
+        ]
+      ]
+    ],
+    [
+      "8.4",
+      "Privacy and Compliance",
+      19,
+      [
+        [
+          "GDPR fundamentals"
+        ],
+        [
+          "India DPDP Act"
+        ],
+        [
+          "CERT-In directions"
+        ],
+        [
+          "Data protection"
+        ],
+        [
+          "Data classification"
+        ],
+        [
+          "Data retention"
+        ],
+        [
+          "Privacy impact assessments"
+        ],
+        [
+          "Compliance evidence"
+        ],
+        [
+          "Security auditing"
+        ],
+        [
+          "Regulatory reporting"
+        ]
+      ]
+    ],
+    [
+      "8.5",
+      "Business Continuity and Disaster Recovery",
+      19,
+      [
+        [
+          "Business continuity planning"
+        ],
+        [
+          "Disaster recovery planning"
+        ],
+        [
+          "Backup strategies"
+        ],
+        [
+          "Recovery Point Objective"
+        ],
+        [
+          "Recovery Time Objective"
+        ],
+        [
+          "Incident communication"
+        ],
+        [
+          "Crisis management"
+        ],
+        [
+          "Recovery testing"
+        ],
+        [
+          "Business resilience"
+        ]
+      ]
+    ],
+    [
+      "8.6",
+      "Security Management",
+      19,
+      [
+        [
+          "Security programme development"
+        ],
+        [
+          "Security metrics"
+        ],
+        [
+          "Security maturity assessment"
+        ],
+        [
+          "Vendor security assessment"
+        ],
+        [
+          "Security awareness programmes"
+        ],
+        [
+          "Security audit management"
+        ],
+        [
+          "Executive security reporting"
+        ]
+      ]
+    ],
+    [
+      "9.1",
+      "Wireless Security",
+      20,
+      [
+        [
+          "Wi-Fi architecture"
+        ],
+        [
+          "802.11 fundamentals"
+        ],
+        [
+          "WPA2"
+        ],
+        [
+          "WPA3"
+        ],
+        [
+          "Wireless authentication"
+        ],
+        [
+          "Rogue access point concepts"
+        ],
+        [
+          "Evil twin concepts"
+        ],
+        [
+          "Wireless monitoring"
+        ],
+        [
+          "Wireless network hardening"
+        ]
+      ]
+    ],
+    [
+      "9.2",
+      "IoT and Embedded Security",
+      20,
+      [
+        [
+          "IoT architecture"
+        ],
+        [
+          "Embedded device security"
+        ],
+        [
+          "Firmware analysis"
+        ],
+        [
+          "MQTT security"
+        ],
+        [
+          "Device authentication"
+        ],
+        [
+          "Secure boot"
+        ],
+        [
+          "Firmware update security"
+        ],
+        [
+          "Hardware interfaces"
+        ],
+        [
+          "IoT threat modelling"
+        ]
+      ]
+    ],
+    [
+      "9.3",
+      "OT and Industrial Control System Security",
+      20,
+      [
+        [
+          "Industrial control systems"
+        ],
+        [
+          "SCADA"
+        ],
+        [
+          "PLC fundamentals"
+        ],
+        [
+          "Industrial protocols"
+        ],
+        [
+          "IT versus OT security"
+        ],
+        [
+          "Industrial network segmentation"
+        ],
+        [
+          "IEC 62443"
+        ],
+        [
+          "Industrial incident response"
+        ]
+      ]
+    ],
+    [
+      "9.4",
+      "AI and Machine Learning Security",
+      21,
+      [
+        [
+          "AI threat modelling"
+        ],
+        [
+          "Adversarial machine learning"
+        ],
+        [
+          "Data poisoning"
+        ],
+        [
+          "Model evasion"
+        ],
+        [
+          "Model extraction"
+        ],
+        [
+          "Membership inference"
+        ],
+        [
+          "Training data privacy"
+        ],
+        [
+          "Model supply chain security"
+        ],
+        [
+          "Secure AI deployment"
+        ]
+      ]
+    ],
+    [
+      "9.5",
+      "LLM and AI Agent Security",
+      21,
+      [
+        [
+          "Direct prompt injection"
+        ],
+        [
+          "Indirect prompt injection"
+        ],
+        [
+          "Sensitive information disclosure"
+        ],
+        [
+          "Insecure output handling"
+        ],
+        [
+          "Excessive agency"
+        ],
+        [
+          "RAG security"
+        ],
+        [
+          "Vector database security"
+        ],
+        [
+          "AI tool permission boundaries"
+        ],
+        [
+          "OWASP Top 10 for LLM Applications"
+        ],
+        [
+          "AI Red Teaming"
+        ],
+        [
+          "AI security evaluations"
+        ],
+        [
+          "AI agent security"
+        ],
+        [
+          "AI monitoring"
+        ],
+        [
+          "MITRE ATLAS"
+        ],
+        [
+          "AI governance"
+        ]
+      ]
+    ],
+    [
+      "9.6",
+      "Hardware and Firmware Security",
+      20,
+      [
+        [
+          "Hardware security fundamentals"
+        ],
+        [
+          "Trusted Platform Modules"
+        ],
+        [
+          "Hardware security modules"
+        ],
+        [
+          "Secure boot"
+        ],
+        [
+          "Firmware security"
+        ],
+        [
+          "Embedded operating systems"
+        ],
+        [
+          "Hardware trust boundaries"
+        ],
+        [
+          "Side-channel attack concepts"
+        ]
+      ]
+    ],
+    [
+      "9.7",
+      "Advanced Systems Security",
+      3,
+      [
+        [
+          "Memory safety"
+        ],
+        [
+          "Binary security"
+        ],
+        [
+          "Operating system internals"
+        ],
+        [
+          "Kernel security fundamentals"
+        ],
+        [
+          "Virtualization security"
+        ],
+        [
+          "Hypervisor security"
+        ],
+        [
+          "Sandbox isolation"
+        ],
+        [
+          "Exploit mitigation concepts"
+        ],
+        [
+          "ASLR"
+        ],
+        [
+          "DEP"
+        ],
+        [
+          "Control flow integrity"
+        ]
+      ]
+    ],
+    [
+      "9.8",
+      "Emerging Cybersecurity Technologies",
+      21,
+      [
+        [
+          "Post-quantum cryptography"
+        ],
+        [
+          "Blockchain security"
+        ],
+        [
+          "Smart contract security"
+        ],
+        [
+          "Confidential computing"
+        ],
+        [
+          "Privacy-enhancing technologies"
+        ],
+        [
+          "Secure multiparty computation"
+        ],
+        [
+          "Emerging threat research"
+        ]
+      ]
+    ]
+  ],
+  "days": [
+    "Cybersecurity fundamentals, CIA triad, threats and risk.",
+    "Networking, OSI, TCP/IP, DNS, ports and protocols.",
+    "Linux, Windows and operating system security.",
+    "Cryptography, TLS, PKI and authentication.",
+    "Python, Bash, PowerShell and security automation.",
+    "Reconnaissance, enumeration, Nmap and Wireshark.",
+    "OWASP Top 10 and Burp Suite.",
+    "SQL injection, XSS and CSRF.",
+    "IDOR, authentication, JWT and access control.",
+    "API security, SSRF and business logic vulnerabilities.",
+    "Network penetration testing and Active Directory fundamentals.",
+    "Mobile, wireless and IoT security overview.",
+    "SOC operations, SIEM, IDS and IPS.",
+    "Log analysis, Splunk and Wazuh.",
+    "Threat intelligence and MITRE ATT&CK.",
+    "Threat hunting and detection engineering.",
+    "Incident response.",
+    "Digital forensics and evidence analysis.",
+    "Malware analysis and reverse engineering fundamentals.",
+    "AWS, Azure and GCP security fundamentals.",
+    "IAM, RBAC, ABAC and Zero Trust.",
+    "Docker and Kubernetes security.",
+    "DevSecOps, CI/CD, SAST, DAST and SCA.",
+    "Secure coding, database security and threat modelling.",
+    "Security architecture and AI security.",
+    "Purple Team and detection validation.",
+    "GRC, ISO 27001, NIST and risk assessment.",
+    "Integrated cybersecurity practical project.",
+    "Security reporting, portfolio and resume preparation.",
+    "Revision, mock interviews and job applications."
+  ],
+  "months": [
+    {
+      "name": "Month 1 — Complete Cybersecurity Foundation",
+      "items": [
+        "Networking",
+        "Operating systems",
+        "Cryptography",
+        "Security fundamentals",
+        "Introductory offensive and defensive security",
+        "Initial practical labs"
+      ]
+    },
+    {
+      "name": "Months 2–3 — Offensive and Application Security",
+      "items": [
+        "Ethical hacking",
+        "VAPT",
+        "Web application security",
+        "API security",
+        "Burp Suite",
+        "Network penetration testing",
+        "Professional vulnerability reporting"
+      ]
+    },
+    {
+      "name": "Months 4–5 — Defensive Security",
+      "items": [
+        "SOC operations",
+        "SIEM",
+        "Log analysis",
+        "Threat intelligence",
+        "Threat hunting",
+        "Incident response",
+        "Detection engineering"
+      ]
+    },
+    {
+      "name": "Months 6–7 — Cloud and DevSecOps",
+      "items": [
+        "Cloud security",
+        "IAM",
+        "Docker",
+        "Kubernetes",
+        "Secure CI/CD",
+        "Security automation",
+        "Software supply chain security"
+      ]
+    },
+    {
+      "name": "Months 8–9 — Digital Forensics and Malware",
+      "items": [
+        "Digital evidence",
+        "Disk forensics",
+        "Memory forensics",
+        "Network forensics",
+        "Malware analysis",
+        "Reverse engineering fundamentals"
+      ]
+    },
+    {
+      "name": "Months 10–12 — Advanced Security Engineering",
+      "items": [
+        "Purple Team",
+        "Security architecture",
+        "Threat modelling",
+        "GRC",
+        "Advanced security validation",
+        "AI security",
+        "Integrated cybersecurity portfolio"
+      ]
+    },
+    {
+      "name": "Year 2 onwards — Professional Depth",
+      "items": [
+        "Advanced specialization.",
+        "Professional certifications.",
+        "Real-world security engineering experience.",
+        "Complex security assessments.",
+        "Continuous research and professional development."
+      ]
+    }
+  ],
+  "careers": [
+    {
+      "name": "Red Team",
+      "items": [
+        "Ethical Hacker",
+        "VAPT Analyst",
+        "Junior Penetration Tester",
+        "Web Penetration Tester",
+        "API Security Tester",
+        "Mobile Security Tester",
+        "Red Team Operator",
+        "Offensive Security Engineer"
+      ]
+    },
+    {
+      "name": "Blue Team",
+      "items": [
+        "SOC Analyst Level 1",
+        "SOC Analyst Level 2",
+        "Security Analyst",
+        "Threat Intelligence Analyst",
+        "Threat Hunter",
+        "Incident Responder",
+        "Detection Engineer",
+        "Security Operations Engineer"
+      ]
+    },
+    {
+      "name": "Purple Team",
+      "items": [
+        "Purple Team Analyst",
+        "Security Validation Engineer",
+        "Detection Engineer",
+        "Adversary Emulation Specialist",
+        "Purple Team Engineer"
+      ]
+    },
+    {
+      "name": "Application and Product Security",
+      "items": [
+        "Application Security Analyst",
+        "Application Security Engineer",
+        "Product Security Engineer",
+        "Security Code Reviewer",
+        "Security Testing Engineer",
+        "Security Architect"
+      ]
+    },
+    {
+      "name": "Cloud and DevSecOps",
+      "items": [
+        "Cloud Security Analyst",
+        "Cloud Security Engineer",
+        "DevSecOps Engineer",
+        "Container Security Engineer",
+        "Infrastructure Security Engineer",
+        "Cloud Security Architect"
+      ]
+    },
+    {
+      "name": "Digital Forensics and Malware",
+      "items": [
+        "Digital Forensics Analyst",
+        "DFIR Analyst",
+        "Malware Analyst",
+        "Reverse Engineer",
+        "Cybercrime Investigator"
+      ]
+    },
+    {
+      "name": "Governance, Risk and Compliance",
+      "items": [
+        "GRC Analyst",
+        "Information Security Analyst",
+        "IT Security Auditor",
+        "Risk Analyst",
+        "Compliance Analyst",
+        "Security Consultant",
+        "Security Manager"
+      ]
+    },
+    {
+      "name": "Advanced Security Domains",
+      "items": [
+        "AI Security Engineer",
+        "AI Red Team Specialist",
+        "IoT Security Engineer",
+        "OT Security Engineer",
+        "Hardware Security Engineer",
+        "Security Researcher",
+        "Cryptography Engineer"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "Core Foundations",
+      "items": [
+        "Kali Linux",
+        "Ubuntu",
+        "Windows",
+        "Python",
+        "Bash",
+        "PowerShell",
+        "Git",
+        "GitHub"
+      ]
+    },
+    {
+      "name": "Networking",
+      "items": [
+        "Nmap",
+        "Wireshark",
+        "tcpdump"
+      ]
+    },
+    {
+      "name": "Offensive Security",
+      "items": [
+        "Burp Suite",
+        "OWASP ZAP",
+        "Metasploit",
+        "Gobuster",
+        "ffuf",
+        "Nessus",
+        "OpenVAS",
+        "Nuclei",
+        "Hashcat",
+        "John the Ripper",
+        "BloodHound",
+        "Impacket"
+      ]
+    },
+    {
+      "name": "Defensive Security",
+      "items": [
+        "Splunk",
+        "Wazuh",
+        "Elastic Security",
+        "Microsoft Sentinel",
+        "Snort",
+        "Suricata",
+        "Sysmon"
+      ]
+    },
+    {
+      "name": "Threat Intelligence and Detection",
+      "items": [
+        "MITRE ATT&CK",
+        "VirusTotal",
+        "MISP",
+        "Sigma",
+        "YARA",
+        "Atomic Red Team",
+        "MITRE CALDERA"
+      ]
+    },
+    {
+      "name": "Digital Forensics and Malware",
+      "items": [
+        "Autopsy",
+        "FTK Imager",
+        "Volatility",
+        "Ghidra",
+        "IDA Free",
+        "x64dbg",
+        "REMnux",
+        "FLARE-VM"
+      ]
+    },
+    {
+      "name": "Mobile Security",
+      "items": [
+        "MobSF",
+        "JADX",
+        "APKTool",
+        "ADB",
+        "Frida"
+      ]
+    },
+    {
+      "name": "Cloud Security and DevSecOps",
+      "items": [
+        "Prowler",
+        "ScoutSuite",
+        "Semgrep",
+        "SonarQube",
+        "Trivy",
+        "Gitleaks",
+        "TruffleHog",
+        "Docker",
+        "Kubernetes",
+        "Falco",
+        "GitHub Actions"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "Core Foundations",
+      "items": [
+        "TryHackMe",
+        "Cisco Skills for All",
+        "OverTheWire",
+        "CryptoHack",
+        "freeCodeCamp"
+      ]
+    },
+    {
+      "name": "Red Team",
+      "items": [
+        "Hack The Box Academy",
+        "PortSwigger Web Security Academy",
+        "TryHackMe",
+        "APIsec University",
+        "OWASP"
+      ]
+    },
+    {
+      "name": "Blue Team",
+      "items": [
+        "LetsDefend",
+        "CyberDefenders",
+        "TryHackMe",
+        "Microsoft Learn"
+      ]
+    },
+    {
+      "name": "Purple Team",
+      "items": [
+        "MITRE ATT&CK",
+        "Atomic Red Team",
+        "MITRE CALDERA"
+      ]
+    },
+    {
+      "name": "Application Security",
+      "items": [
+        "OWASP",
+        "PortSwigger Web Security Academy",
+        "OWASP ASVS",
+        "OWASP WSTG",
+        "OWASP API Security",
+        "OWASP MASVS and MASTG"
+      ]
+    },
+    {
+      "name": "Cloud and DevSecOps",
+      "items": [
+        "AWS Skill Builder",
+        "Microsoft Learn",
+        "Google Cloud training",
+        "Official Docker documentation",
+        "Official Kubernetes documentation",
+        "OWASP DevSecOps resources"
+      ]
+    },
+    {
+      "name": "Digital Forensics and Malware",
+      "items": [
+        "CyberDefenders",
+        "Malware Unicorn",
+        "pwn.college",
+        "REMnux documentation"
+      ]
+    },
+    {
+      "name": "GRC",
+      "items": [
+        "NIST Cybersecurity Framework",
+        "ISO official resources",
+        "CIS Controls",
+        "CERT-In official resources"
+      ]
+    },
+    {
+      "name": "Advanced Security",
+      "items": [
+        "OWASP GenAI Security",
+        "MITRE ATLAS",
+        "OWASP IoT",
+        "pwn.college"
+      ]
+    },
+    {
+      "name": "Video learning resources",
+      "items": [
+        "Professor Messer",
+        "NetworkChuck",
+        "David Bombal",
+        "The Cyber Mentor",
+        "John Hammond",
+        "LiveOverflow",
+        "IppSec",
+        "HackerSploit",
+        "Simply Cyber",
+        "freeCodeCamp"
+      ]
+    }
+  ]
+}

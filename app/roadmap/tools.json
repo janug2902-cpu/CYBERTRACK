@@ -1,0 +1,368 @@
+{
+  "Kali Linux": {
+    "url": "https://kali.org",
+    "purpose": "Security lab operating system",
+    "difficulty": "Intermediate",
+    "domain": "1.3"
+  },
+  "Ubuntu": {
+    "url": "https://ubuntu.com",
+    "purpose": "Linux workstation and server platform",
+    "difficulty": "Beginner",
+    "domain": "1.3"
+  },
+  "Windows": {
+    "url": "https://microsoft.com/windows",
+    "purpose": "Desktop and enterprise operating system",
+    "difficulty": "Beginner",
+    "domain": "1.3"
+  },
+  "Python": {
+    "url": "https://python.org",
+    "purpose": "Automation and data processing",
+    "difficulty": "Beginner",
+    "domain": "1.4"
+  },
+  "Bash": {
+    "url": "https://www.gnu.org/software/bash/",
+    "purpose": "Shell scripting",
+    "difficulty": "Beginner",
+    "domain": "1.4"
+  },
+  "PowerShell": {
+    "url": "https://learn.microsoft.com/powershell/",
+    "purpose": "Systems administration",
+    "difficulty": "Beginner",
+    "domain": "1.4"
+  },
+  "Git": {
+    "url": "https://git-scm.com",
+    "purpose": "Version control",
+    "difficulty": "Beginner",
+    "domain": "1.4"
+  },
+  "GitHub": {
+    "url": "https://github.com",
+    "purpose": "Collaborative development",
+    "difficulty": "Beginner",
+    "domain": "1.4"
+  },
+  "Nmap": {
+    "url": "https://nmap.org",
+    "purpose": "Network inventory concepts",
+    "difficulty": "Intermediate",
+    "domain": "1.2"
+  },
+  "Wireshark": {
+    "url": "https://wireshark.org",
+    "purpose": "Packet analysis",
+    "difficulty": "Intermediate",
+    "domain": "1.2"
+  },
+  "tcpdump": {
+    "url": "https://tcpdump.org",
+    "purpose": "Traffic capture formats",
+    "difficulty": "Intermediate",
+    "domain": "1.2"
+  },
+  "Burp Suite": {
+    "url": "https://portswigger.net/burp",
+    "purpose": "Web application assurance",
+    "difficulty": "Intermediate",
+    "domain": "2.5"
+  },
+  "OWASP ZAP": {
+    "url": "https://zaproxy.org",
+    "purpose": "Web application testing",
+    "difficulty": "Intermediate",
+    "domain": "2.5"
+  },
+  "Metasploit": {
+    "url": "https://rapid7.com",
+    "purpose": "Authorized validation framework",
+    "difficulty": "Advanced",
+    "domain": "2.4"
+  },
+  "Gobuster": {
+    "url": "https://github.com/OJ",
+    "purpose": "Web asset discovery concepts",
+    "difficulty": "Intermediate",
+    "domain": "2.2"
+  },
+  "ffuf": {
+    "url": "https://github.com/ffuf",
+    "purpose": "Web testing concepts",
+    "difficulty": "Intermediate",
+    "domain": "2.5"
+  },
+  "Nessus": {
+    "url": "https://tenable.com/products/nessus",
+    "purpose": "Vulnerability management",
+    "difficulty": "Intermediate",
+    "domain": "2.3"
+  },
+  "OpenVAS": {
+    "url": "https://openvas.org",
+    "purpose": "Vulnerability assessment",
+    "difficulty": "Intermediate",
+    "domain": "2.3"
+  },
+  "Nuclei": {
+    "url": "https://projectdiscovery.io",
+    "purpose": "Template-based assessment",
+    "difficulty": "Intermediate",
+    "domain": "2.3"
+  },
+  "Hashcat": {
+    "url": "https://hashcat.net",
+    "purpose": "Password policy assurance",
+    "difficulty": "Advanced",
+    "domain": "2.4"
+  },
+  "John the Ripper": {
+    "url": "https://openwall.com",
+    "purpose": "Password security awareness",
+    "difficulty": "Advanced",
+    "domain": "2.4"
+  },
+  "BloodHound": {
+    "url": "https://specterops.io",
+    "purpose": "Identity risk analysis",
+    "difficulty": "Advanced",
+    "domain": "2.8"
+  },
+  "Impacket": {
+    "url": "https://fortra.com",
+    "purpose": "Network protocol library",
+    "difficulty": "Advanced",
+    "domain": "2.8"
+  },
+  "Splunk": {
+    "url": "https://www.splunk.com/",
+    "purpose": "Search and analyze events",
+    "difficulty": "Intermediate",
+    "domain": "3.2"
+  },
+  "Wazuh": {
+    "url": "https://wazuh.com",
+    "purpose": "Endpoint and log monitoring",
+    "difficulty": "Intermediate",
+    "domain": "3.2"
+  },
+  "Elastic Security": {
+    "url": "https://elastic.co/security",
+    "purpose": "Search and correlate threats",
+    "difficulty": "Intermediate",
+    "domain": "3.2"
+  },
+  "Microsoft Sentinel": {
+    "url": "https://microsoft.com/en-us/security/business/siem-and-xdr/microsoft-sentinel",
+    "purpose": "Cloud security analytics",
+    "difficulty": "Intermediate",
+    "domain": "3.2"
+  },
+  "Snort": {
+    "url": "https://snort.org",
+    "purpose": "Network intrusion detection",
+    "difficulty": "Intermediate",
+    "domain": "3.5"
+  },
+  "Suricata": {
+    "url": "https://suricata.io",
+    "purpose": "Network monitoring and alerts",
+    "difficulty": "Intermediate",
+    "domain": "3.5"
+  },
+  "Sysmon": {
+    "url": "https://learn.microsoft.com/sysinternals/downloads/sysmon",
+    "purpose": "System activity telemetry",
+    "difficulty": "Intermediate",
+    "domain": "3.4"
+  },
+  "MITRE ATT&CK": {
+    "url": "https://attack.mitre.org",
+    "purpose": "Technique classification",
+    "difficulty": "Beginner",
+    "domain": "4.3"
+  },
+  "VirusTotal": {
+    "url": "https://virustotal.com",
+    "purpose": "Public indicator reputation",
+    "difficulty": "Beginner",
+    "domain": "3.6"
+  },
+  "MISP": {
+    "url": "https://misp-project.org",
+    "purpose": "Intelligence sharing",
+    "difficulty": "Intermediate",
+    "domain": "3.6"
+  },
+  "Sigma": {
+    "url": "https://sigmahq.io",
+    "purpose": "Portable detection rules",
+    "difficulty": "Intermediate",
+    "domain": "4.2"
+  },
+  "YARA": {
+    "url": "https://virustotal.github.io/yara/",
+    "purpose": "Pattern-based file classification",
+    "difficulty": "Intermediate",
+    "domain": "4.2"
+  },
+  "Atomic Red Team": {
+    "url": "https://www.atomicredteam.io",
+    "purpose": "Detection validation concepts",
+    "difficulty": "Advanced",
+    "domain": "4.4"
+  },
+  "MITRE CALDERA": {
+    "url": "https://caldera.mitre.org",
+    "purpose": "Controlled simulation research",
+    "difficulty": "Advanced",
+    "domain": "4.4"
+  },
+  "Autopsy": {
+    "url": "https://autopsy.com",
+    "purpose": "Disk evidence review",
+    "difficulty": "Intermediate",
+    "domain": "7.2"
+  },
+  "FTK Imager": {
+    "url": "https://www.exterro.com/digital-forensics-software/ftk-imager",
+    "purpose": "Forensic imaging",
+    "difficulty": "Intermediate",
+    "domain": "7.2"
+  },
+  "Volatility": {
+    "url": "https://volatilityfoundation.org",
+    "purpose": "Memory analysis",
+    "difficulty": "Advanced",
+    "domain": "7.2"
+  },
+  "Ghidra": {
+    "url": "https://ghidra-sre.org",
+    "purpose": "Binary analysis",
+    "difficulty": "Advanced",
+    "domain": "7.7"
+  },
+  "IDA Free": {
+    "url": "https://hex-rays.com/ida-free",
+    "purpose": "Disassembly",
+    "difficulty": "Advanced",
+    "domain": "7.7"
+  },
+  "x64dbg": {
+    "url": "https://x64dbg.com",
+    "purpose": "Windows debugging",
+    "difficulty": "Advanced",
+    "domain": "7.7"
+  },
+  "REMnux": {
+    "url": "https://remnux.org",
+    "purpose": "Isolated analysis environment",
+    "difficulty": "Advanced",
+    "domain": "7.6"
+  },
+  "FLARE-VM": {
+    "url": "https://github.com/mandiant/flare-vm",
+    "purpose": "Windows analysis environment",
+    "difficulty": "Advanced",
+    "domain": "7.6"
+  },
+  "MobSF": {
+    "url": "https://mobsf.github.io/Mobile-Security-Framework-MobSF/",
+    "purpose": "Mobile application assurance",
+    "difficulty": "Intermediate",
+    "domain": "2.7"
+  },
+  "JADX": {
+    "url": "https://github.com/skylot/jadx",
+    "purpose": "Android code inspection",
+    "difficulty": "Intermediate",
+    "domain": "2.7"
+  },
+  "APKTool": {
+    "url": "https://apktool.org",
+    "purpose": "Android package inspection",
+    "difficulty": "Intermediate",
+    "domain": "2.7"
+  },
+  "ADB": {
+    "url": "https://developer.android.com/tools/adb",
+    "purpose": "Android device debugging",
+    "difficulty": "Intermediate",
+    "domain": "2.7"
+  },
+  "Frida": {
+    "url": "https://frida.re/",
+    "purpose": "Runtime instrumentation",
+    "difficulty": "Advanced",
+    "domain": "2.7"
+  },
+  "Prowler": {
+    "url": "https://prowler.com",
+    "purpose": "Cloud posture review",
+    "difficulty": "Intermediate",
+    "domain": "6.5"
+  },
+  "ScoutSuite": {
+    "url": "https://github.com/nccgroup/ScoutSuite",
+    "purpose": "Cloud configuration review",
+    "difficulty": "Intermediate",
+    "domain": "6.5"
+  },
+  "Semgrep": {
+    "url": "https://semgrep.dev",
+    "purpose": "Static code analysis",
+    "difficulty": "Intermediate",
+    "domain": "6.7"
+  },
+  "SonarQube": {
+    "url": "https://www.sonarsource.com/products/sonarqube/",
+    "purpose": "Code quality assurance",
+    "difficulty": "Intermediate",
+    "domain": "6.7"
+  },
+  "Trivy": {
+    "url": "https://trivy.dev",
+    "purpose": "Image and dependency checks",
+    "difficulty": "Intermediate",
+    "domain": "6.7"
+  },
+  "Gitleaks": {
+    "url": "https://gitleaks.io",
+    "purpose": "Prevent committed secrets",
+    "difficulty": "Intermediate",
+    "domain": "6.7"
+  },
+  "TruffleHog": {
+    "url": "https://trufflesecurity.com",
+    "purpose": "Secret exposure prevention",
+    "difficulty": "Intermediate",
+    "domain": "6.7"
+  },
+  "Docker": {
+    "url": "https://docs.docker.com",
+    "purpose": "Container packaging",
+    "difficulty": "Beginner",
+    "domain": "6.8"
+  },
+  "Kubernetes": {
+    "url": "https://kubernetes.io/docs/",
+    "purpose": "Workload orchestration",
+    "difficulty": "Intermediate",
+    "domain": "6.9"
+  },
+  "Falco": {
+    "url": "https://falco.org",
+    "purpose": "Runtime monitoring",
+    "difficulty": "Advanced",
+    "domain": "6.9"
+  },
+  "GitHub Actions": {
+    "url": "https://docs.github.com/actions",
+    "purpose": "Automated delivery workflows",
+    "difficulty": "Intermediate",
+    "domain": "6.6"
+  }
+}
