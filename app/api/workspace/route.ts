@@ -12,6 +12,7 @@ import {
   originOK,
   fail,
   configured,
+  browserOnly,
   local,
 } from "@/lib/server";
 import { schema, Snapshot, checkTree, Row } from "@/lib/model";
@@ -88,6 +89,20 @@ export function GET(req: Request) {
   return loadWorkspace(req, false);
 }
 async function loadWorkspace(req: Request, createGuest: boolean) {
+  if (browserOnly && createGuest) {
+    const zone = new URL(req.url).searchParams.get("zone") || "UTC";
+    try {
+      new Intl.DateTimeFormat("en", { timeZone: zone });
+    } catch {
+      return fail("Invalid timezone");
+    }
+    return Response.json(
+      { ...seed(zone), browser: true },
+      {
+        headers: { "Cache-Control": "private,no-store" },
+      },
+    );
+  }
   if (!configured && !local)
     return fail("Cloud storage configuration is incomplete.", 503);
   const user = await identity(req, createGuest);

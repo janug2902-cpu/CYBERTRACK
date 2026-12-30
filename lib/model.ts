@@ -42,6 +42,7 @@ export type Snapshot = {
   revision: number;
   rows: Row[];
   local?: boolean;
+  browser?: boolean;
 };
 export const levels = ["Category", "Domain", "Topic", "Subtopic"];
 export const isNode = (r: Row) => levels.includes(r.kind);

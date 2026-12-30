@@ -46,6 +46,7 @@ import {
   Empty,
 } from "./store";
 import Overview from "./overview";
+import { openBrowserWorkspace, saveBrowserWorkspace } from "@/lib/browser";
 import { removalFor, removalChanges, type Removal } from "@/lib/trash";
 const Tree = dynamic(() => import("./tree"));
 const Editor = dynamic(() => import("./editor"));
@@ -81,28 +82,36 @@ function Main() {
       reading.current = true;
       const old = ref.current;
       try {
-        const res = await fetch(
-          endpoint +
-            "?revision=" +
-            (old?.revision || 0) +
-            "&zone=" +
-            encodeURIComponent(
-              Intl.DateTimeFormat().resolvedOptions().timeZone,
-            ),
-          old
-            ? { cache: "no-store" }
-            : {
-                method: "POST",
-                cache: "no-store",
-                headers: {
-                  "Content-Type": "application/json",
-                  "X-Open-Workspace": "1",
+        let data: Snapshot;
+        if (old?.browser) {
+          data = await openBrowserWorkspace();
+        } else {
+          const res = await fetch(
+            endpoint +
+              "?revision=" +
+              (old?.revision || 0) +
+              "&zone=" +
+              encodeURIComponent(
+                Intl.DateTimeFormat().resolvedOptions().timeZone,
+              ),
+            old
+              ? { cache: "no-store" }
+              : {
+                  method: "POST",
+                  cache: "no-store",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "X-Open-Workspace": "1",
+                  },
                 },
-              },
-        );
-        if (res.status === 204) return;
-        const data = await res.json();
-        if (!res.ok) throw Error(data.error);
+          );
+          if (res.status === 204) return;
+          const response = await res.json();
+          if (!res.ok) throw Error(response.error);
+          data = response.browser
+            ? await openBrowserWorkspace(response)
+            : response;
+        }
         if (
           !pending.current &&
           ref.current === old &&
@@ -272,18 +281,30 @@ function Main() {
       pending.current = true;
       spin(true);
       set({ ...old, rows: [...map.values()] });
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          changes: [...changed.values()],
-          revision: old.revision,
-          replace,
-        }),
-      });
-      const out = await res.json();
-      if (!res.ok) throw Error(out.error);
-      ref.current = { ...old, revision: out.revision, rows: [...map.values()] };
+      if (old.browser) {
+        ref.current = await saveBrowserWorkspace({
+          ...old,
+          revision: old.revision + 1,
+          rows: [...map.values()],
+        });
+      } else {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            changes: [...changed.values()],
+            revision: old.revision,
+            replace,
+          }),
+        });
+        const out = await res.json();
+        if (!res.ok) throw Error(out.error);
+        ref.current = {
+          ...old,
+          revision: out.revision,
+          rows: [...map.values()],
+        };
+      }
       set(ref.current);
       return true;
     } catch (e) {
@@ -414,6 +435,7 @@ function Main() {
     plan,
     timer,
     local: !!snap.local,
+    browser: !!snap.browser,
     page,
     go,
     save,

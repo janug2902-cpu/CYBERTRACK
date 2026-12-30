@@ -1,8 +1,12 @@
 # Deployment and recovery
 
-No Vercel or Supabase project is bound to this source tree. Use separate Supabase projects and Vercel environment scopes for personal development and production. Do not attach production keys to untrusted previews.
+## Vercel without a database
 
-## Optional hosted storage
+Import the repository with the Next.js preset and leave all three Supabase variables unset. Vercel serves the starter curriculum. Progress and attachments stay in IndexedDB for the current browser profile and site address. Preview URLs and custom domains each have separate storage. Export records from Data Management and download files separately before clearing site data, changing domains or enabling hosted storage. Local development still uses the loopback-only file workspace.
+
+## Optional Supabase setup
+
+Use separate Supabase projects and Vercel environment scopes for personal development and production. Do not attach production keys to untrusted previews. A partial configuration blocks workspace access until all three values are set or removed.
 
 Local use requires no environment file, database or login. For a hosted instance, each browser gets a separate workspace. There is no account recovery or automatic cross-device sync. Export a backup from Data Management before changing browsers or clearing site data.
 

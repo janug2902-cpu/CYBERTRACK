@@ -23,7 +23,7 @@ function download(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 export default function Tools() {
-  const { p, local, page, open, all, rows, go, patch, save, notify } =
+  const { p, local, browser, page, open, all, rows, go, patch, save, notify } =
     useStore();
   const [pending, set] = useState<Row[]>([]),
     [err, error] = useState(""),
@@ -36,9 +36,11 @@ export default function Tools() {
         <section className="panel stack">
           <h2>{p.title}</h2>
           <p>
-            {local
-              ? "Saved on this computer"
-              : "Cloud workspace for this browser"}
+            {browser
+              ? "Saved in this browser only"
+              : local
+                ? "Saved on this computer"
+                : "Cloud workspace for this browser"}
           </p>
           <div className="actions">
             <button className="primary" onClick={() => open(p)}>
@@ -66,8 +68,8 @@ export default function Tools() {
         </section>
         {!local && (
           <p>
-            Export a backup before clearing cookies or switching browsers. A new
-            browser opens a separate workspace.
+            Export a backup before clearing site data or switching browsers. A
+            new browser opens a separate workspace.
           </p>
         )}
       </div>
@@ -85,9 +87,11 @@ export default function Tools() {
             "Edit a plan and preview its schedule. Review any shortfall before applying. Drag tasks on the calendar to change dates. Record study time with the timer or add a manual session in Study Activity.",
           "How do reviews work?":
             "Completed topics schedule a review. Again resets to tomorrow, Hard steps back with a shorter interval, Good advances one step and Easy advances two. Use Space to reveal flashcards and keys 1–4 to rate. Quiz results are personal practice only.",
-          "Where is my data?": local
-            ? "Your personal workspace is saved on this computer. Export a JSON backup before switching environments."
-            : "Your cloud workspace is linked to this browser. Export a backup before clearing cookies. Use Data Management to export records. Files must be backed up separately.",
+          "Where is my data?": browser
+            ? "Your records and attachments are stored in this browser. Export your records in Data Management and download attachments separately before clearing site data or switching devices."
+            : local
+              ? "Your personal workspace is saved on this computer. Export a JSON backup before switching environments."
+              : "Your cloud workspace is linked to this browser. Export a backup before clearing cookies. Use Data Management to export records. Files must be backed up separately.",
           "Safe study":
             "Use only authorized learning environments. Avoid storing credentials, private keys and customer data in notes or reports. This tracker does not execute security tools.",
         }).map(([k, v]) => (

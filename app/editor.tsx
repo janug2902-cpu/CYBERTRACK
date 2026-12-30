@@ -40,6 +40,7 @@ import {
   dueKinds,
 } from "@/lib/fields";
 import { Dialog, useStore, Bar, RecordActions } from "./store";
+import { storeAttachment, downloadAttachment } from "@/lib/browser";
 const Rich = dynamic(() => import("./rich"), { ssr: false });
 const related: Record<string, Kind[]> = {
   Resources: ["Resource"],
@@ -57,8 +58,20 @@ export default function Editor({
   item: Row;
   initial: string;
 }) {
-  const { rows, all, p, save, open, t, start, create, remove, day, plan } =
-    useStore();
+  const {
+    rows,
+    all,
+    p,
+    save,
+    open,
+    t,
+    start,
+    create,
+    remove,
+    day,
+    plan,
+    browser,
+  } = useStore();
   const [r, edit] = useState(item),
     [tab, select] = useState(initial),
     [message, msg] = useState(""),
@@ -492,6 +505,15 @@ export default function Editor({
               onChange={async (e) => {
                 const f = e.target.files?.[0];
                 if (!f) return;
+                if (browser) {
+                  try {
+                    const path = await storeAttachment(f);
+                    await save([make("File", f.name, { path, link: r.id })]);
+                  } catch (error) {
+                    msg((error as Error).message);
+                  }
+                  return;
+                }
                 const res = await fetch("/api/files", {
                   method: "POST",
                   body: f,
@@ -509,9 +531,20 @@ export default function Editor({
             .filter((x) => x.kind === "File")
             .map((x) => (
               <div key={x.id} className="line linked-record">
-                <a className="button grow" href={"/api/files?path=" + x.path}>
-                  {x.title} ↗
-                </a>
+                {browser ? (
+                  <button
+                    className="grow"
+                    onClick={() =>
+                      downloadAttachment(x.path).catch((e) => msg(e.message))
+                    }
+                  >
+                    {x.title} ↗
+                  </button>
+                ) : (
+                  <a className="button grow" href={"/api/files?path=" + x.path}>
+                    {x.title} ↗
+                  </a>
+                )}
                 <RecordActions row={x} onEdit={() => leave(x)} />
               </div>
             ))}

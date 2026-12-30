@@ -20,7 +20,7 @@ On mobile, browse the curriculum, edit a resource or move it to the trash. You c
 
 ## Run locally
 
-CyberTrack uses the Next.js App Router, strict TypeScript and local storage on the server. Supabase is optional. Cloud deployment has not been performed. See the [acceptance matrix](docs/acceptance.md) for tested workflows and limitations.
+CyberTrack uses the Next.js App Router and strict TypeScript. On Vercel, progress and attachments are stored in the current browser using IndexedDB by default. Use Data Management to export a backup and save attachments separately before clearing site data or switching devices. Supabase is optional. See the [acceptance matrix](docs/acceptance.md) for tested workflows and limitations.
 
 Use Node 22 (tested with 22.16.0) and npm. In PowerShell, from this repository, run the following.
 

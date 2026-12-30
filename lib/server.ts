@@ -9,8 +9,9 @@ export const configured = !!(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 // Incomplete cloud setups must never switch to a shared file.
-export const local =
-  !process.env.VERCEL && !url && !key && !process.env.SUPABASE_SERVICE_ROLE_KEY;
+const unconfigured = !url && !key && !process.env.SUPABASE_SERVICE_ROLE_KEY;
+export const local = !process.env.VERCEL && unconfigured;
+export const browserOnly = !!process.env.VERCEL && unconfigured;
 export const admin = () =>
   createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false, autoRefreshToken: false },

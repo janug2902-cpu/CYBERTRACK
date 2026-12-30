@@ -166,6 +166,7 @@ export type Store = {
   timer?: Row;
   page: number;
   local: boolean;
+  browser: boolean;
   go: (i: number) => void;
   open: (r: Row | null, tab?: string) => void;
   create: (k: Kind, attrs?: Record<string, string>) => void;
