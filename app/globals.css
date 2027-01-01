@@ -1,4 +1,53 @@
 @import "tailwindcss";
+.ct-device {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.ct-center h3, .ct-clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.ct-device p, .ct-clear {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ct-device p[role="status"] {
+  color: var(--ink);
+}
+.ct-schedule {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.ct-device input[type="time"] {
+  width: auto;
+  min-height: 40px;
+}
+.ct-center .ct-reminder {
+  text-align: left;
+  padding-inline: 5px;
+}
+.ct-reminder span small {
+  display: block;
+  margin-top: 3px;
+}
+.ct-reminder > small {
+  max-width: 37%;
+  text-align: right;
+}
+.ct-clear {
+  padding-block: 18px;
+  justify-content: center;
+}
 :root,
 .Dark,
 .System {

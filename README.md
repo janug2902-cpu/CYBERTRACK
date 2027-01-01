@@ -4,6 +4,18 @@ CyberTrack helps you plan your cybersecurity studies, track hands-on labs and or
 
 [Run locally](#run-locally) · [Start studying](#start-studying) · [Edit and recover records](#edit-delete-and-recover-records) · [Feature matrix](docs/acceptance.md)
 
+## Install the app and get reminders
+
+Open [CyberTrack](https://cybertrackjg.vercel.app/) and select the **bell → Install app**. On iPhone or iPad, use Safari → Share → Add to Home Screen, then launch CyberTrack from its icon. Apple supports Web Push for Home Screen web apps from iOS and iPadOS 16.4.
+
+1. Open the bell on each device, select **Enable**, allow notifications, then use **Send test**. Due items and finished study timers can alert you while the app is running. Browser suspension may delay these alerts.
+2. For a check-in even when the app is closed, choose a time outside quiet hours and select **Set daily reminder**. The daily check-in replaces the open-app due alert. It uses your profile time zone. **Stop daily reminder** cancels it. **Turn off** disables both types on that device.
+3. Tap a notification to open your reminders. Select an item to go to its original record.
+
+The default Vercel workspace saves progress on this device. After the first online load, you can reopen it and study offline. Export a backup before clearing storage or switching browsers. The phone app may have its own storage.
+
+Daily reminders use Vercel Queues and Web Push. The queue holds the device push endpoint, per-installation delivery keys and schedule. No task names or notes are sent. The operating system can delay or suppress delivery. Local file workspaces and optional cloud workspaces need a connection to save and only offer open-app alerts.
+
 ## Screenshots
 
 The desktop dashboard shows today's tasks, study time, lab completions and progress by domain.

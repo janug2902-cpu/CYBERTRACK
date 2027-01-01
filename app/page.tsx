@@ -25,7 +25,6 @@ import {
   shift,
   schema,
   isNode,
-  byDate,
   matches,
   elapsed,
   Row,
@@ -47,6 +46,7 @@ import {
 } from "./store";
 import Overview from "./overview";
 import { useActionDialog } from "./action-dialog";
+import { NotificationCenter, useDevice, useReminders } from "./notifications";
 import { openBrowserWorkspace, saveBrowserWorkspace } from "@/lib/browser";
 import { removalFor, removalChanges, type Removal } from "@/lib/trash";
 const Tree = dynamic(() => import("./tree"));
@@ -106,13 +106,26 @@ function Main() {
                     "X-Open-Workspace": "1",
                   },
                 },
-          );
+          ).catch(async (error) => {
+            if (old || localStorage.getItem("ct-browser-workspace") !== "1")
+              throw error;
+            return Response.json(await openBrowserWorkspace());
+          });
           if (res.status === 204) return;
           const response = await res.json();
           if (!res.ok) throw Error(response.error);
           data = response.browser
             ? await openBrowserWorkspace(response)
             : response;
+          if (!old) {
+            try {
+              if (response.browser)
+                localStorage.setItem("ct-browser-workspace", "1");
+              else localStorage.removeItem("ct-browser-workspace");
+            } catch {
+              /* Site storage can be restricted. */
+            }
+          }
         }
         if (
           !pending.current &&
@@ -127,7 +140,7 @@ function Main() {
           set(data);
         }
         fail("");
-        network(false);
+        network(!navigator.onLine);
       } catch (e) {
         if (!ref.current) fail((e as Error).message);
         else notify((e as Error).message);
@@ -169,6 +182,33 @@ function Main() {
     rows = useMemo(() => all.filter(active), [all]),
     p = rows.find((r) => r.kind === "Profile")!;
   const t = useMemo(() => tree(all, p), [all, p]);
+  const device = useDevice(show);
+  const list = useReminders(device, rows, p);
+  const { alerts, quiet } = list;
+  useEffect(() => {
+    if (
+      !snap?.browser ||
+      !device.sw ||
+      !navigator.onLine ||
+      process.env.NODE_ENV !== "production"
+    )
+      return;
+    // Load lazy page chunks once the worker can cache them for offline launches.
+    const id = setTimeout(() => {
+      void Promise.allSettled([
+        import("./tree"),
+        import("./roadmap"),
+        import("./editor"),
+        import("./modules"),
+        import("./insights"),
+        import("./tools"),
+        import("./timer"),
+        import("./practice"),
+        import("./rich"),
+      ]);
+    }, 1800);
+    return () => clearTimeout(id);
+  }, [snap?.browser, device.sw]);
   if (!snap)
     return (
       <div className="center">
@@ -192,7 +232,7 @@ function Main() {
     plan = rows.find((r) => r.id === p.activePlan);
   async function save(input: Row[], replace = false) {
     if (!input.length) return true;
-    if (pending.current || !navigator.onLine) {
+    if (pending.current || (!snap?.browser && !navigator.onLine)) {
       notify(
         pending.current
           ? "Saving in progress. Please retry."
@@ -451,34 +491,6 @@ function Main() {
     modal: show,
     notify,
   };
-  const clock = new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-    timeZone: p.zone,
-  }).format(new Date());
-  const quiet =
-    p.quietStart &&
-    p.quietEnd &&
-    (p.quietStart < p.quietEnd
-      ? clock >= p.quietStart && clock < p.quietEnd
-      : clock >= p.quietStart || clock < p.quietEnd);
-  const alerts = rows
-    .flatMap((r) => {
-      if (
-        done(r) ||
-        p.muted
-          ?.split(",")
-          .map((s) => s.trim())
-          .includes(r.kind)
-      )
-        return [];
-      const due = [r.due, r.interview, r.followUp, r.expiry]
-        .filter((d) => d && d <= shift(day, 1))
-        .sort()[0];
-      return due ? [{ ...r, due }] : [];
-    })
-    .sort(byDate);
   const collapsed = p.sidebar === "Compact";
   const theme = () =>
     patch(p, { theme: p.theme === "Light" ? "Dark" : "Light" });
@@ -617,7 +629,11 @@ function Main() {
             </button>
           </header>
           {offline && (
-            <p className="danger">Offline · Reconnect to save changes.</p>
+            <p className="danger">
+              {snap.browser
+                ? "Offline · Changes save on this device."
+                : "Offline · Reconnect to save changes."}
+            </p>
           )}
           <main key={page}>
             {page === 0 ? (
@@ -683,27 +699,7 @@ function Main() {
                   <button onClick={() => go(22)}>Manage data</button>
                 </div>
               ) : popup === "Notifications" ? (
-                alerts.length ? (
-                  alerts.map((r) => (
-                    <div key={r.id} className="line record-pair">
-                      <button
-                        className="plain grow"
-                        onClick={() => open(rows.find((x) => x.id === r.id)!)}
-                      >
-                        {r.title}
-                        <small className={r.due < day ? "danger" : ""}>
-                          {r.due}
-                        </small>
-                      </button>
-                      <RecordActions
-                        row={rows.find((x) => x.id === r.id)!}
-                        compact
-                      />
-                    </div>
-                  ))
-                ) : (
-                  <Empty>You’re all caught up.</Empty>
-                )
+                <NotificationCenter device={device} list={list} />
               ) : (
                 <div className="grid2">
                   {(

@@ -36,6 +36,7 @@ export default function Tools() {
     patch,
     save,
     notify,
+    modal,
   } = useStore();
   const [pending, set] = useState<Row[]>([]),
     [err, error] = useState(""),
@@ -59,6 +60,9 @@ export default function Tools() {
               Edit profile & preferences
             </button>
             <button onClick={() => go(22)}>Manage data</button>
+            <button onClick={() => modal("Notifications")}>
+              Install app & notifications
+            </button>
             <button onClick={() => patch(p, { layout: "", hidden: "" })}>
               Restore dashboard layout
             </button>
