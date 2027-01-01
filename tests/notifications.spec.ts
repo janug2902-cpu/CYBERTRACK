@@ -1,8 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+// Use full Chromium for the browser notification API on Linux CI.
+test.use({ channel: process.platform === "win32" ? "chrome" : "chromium" });
+
 test("PWA manifest, simplified notifications, opt-in alerts and device controls", async ({
   page,
   context,
+  baseURL,
 }) => {
   await page.setExtraHTTPHeaders({ "x-test-run": crypto.randomUUID() });
   const manifest = await (
@@ -16,7 +20,7 @@ test("PWA manifest, simplified notifications, opt-in alerts and device controls"
     expect(
       (await page.request.get(icon.src)).headers()["content-type"],
     ).toContain("image/png");
-  await context.grantPermissions(["notifications"]);
+  await context.grantPermissions(["notifications"], { origin: baseURL });
   // Headless Chrome can discard notifications immediately. Record successful
   // calls through to the real service worker, independent of the OS tray.
   await page.addInitScript(() => {
@@ -37,7 +41,10 @@ test("PWA manifest, simplified notifications, opt-in alerts and device controls"
     panel.getByRole("button", { name: /edit |delete |archive /i }),
   ).toHaveCount(0);
   await expect(panel.getByText("Install app")).toBeVisible();
-  await panel.getByRole("button", { name: "Enable" }).click();
+  await expect(panel).toContainText("Get due dates and timer alerts");
+  const enable = panel.getByRole("button", { name: "Enable" });
+  await expect(enable).toBeEnabled();
+  await enable.click();
   await panel.getByRole("button", { name: "Send test" }).click();
   await expect(panel.getByRole("status")).toContainText(
     "Test notification sent",
